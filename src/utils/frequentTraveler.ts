@@ -272,13 +272,13 @@ const ALL_AVAILABLE_BADGES: Omit<TravelerBadge, 'unlocked' | 'unlockedDate'>[] =
   },
   {
     id: 'mpesa_verified',
-    name: 'Instant Till Verified',
-    nameSw: 'Mlipaji Mahiri wa Till',
-    nameFr: 'Paiement Till Vérifié',
+    name: 'Instant Paybill Verified',
+    nameSw: 'Mlipaji Mahiri wa Paybill',
+    nameFr: 'Paiement Paybill Vérifié',
     category: 'loyalty',
-    description: 'Secured bookings via Safaricom Lipa Na M-Pesa Till 6608497',
-    descriptionSw: 'Umelipa kupitia Safaricom M-Pesa Till 6608497',
-    descriptionFr: 'A validé son acompte via M-Pesa Till 6608497',
+    description: 'Secured bookings via Safaricom Lipa Na M-Pesa Paybill 714777 (Acc 0141784700)',
+    descriptionSw: 'Umelipa kupitia Safaricom M-Pesa Paybill 714777 (Akaunti 0141784700)',
+    descriptionFr: 'A validé son acompte via M-Pesa Paybill 714777 (Compte 0141784700)',
     icon: 'CheckCircle2',
     color: 'emerald',
   },
@@ -372,7 +372,7 @@ export function computeBadges(tripsCount: number, pastBookings: BookingRecord[])
         break;
       case 'mpesa_verified':
         unlocked = hasMpesa || count >= 1;
-        unlockedDate = 'Till 6608497';
+        unlockedDate = 'Paybill 714777';
         break;
       case 'global_explorer':
         unlocked = hasGlobal || count >= 5;
@@ -416,8 +416,14 @@ export function getTravelerProfile(phoneOrId?: string): TravelerProfile {
         const tripsToNextTier = nextTier ? Math.max(0, nextTier.minTrips - parsed.totalTrips) : 0;
         const earnedBadges = computeBadges(parsed.totalTrips || 1, parsed.pastBookings || []);
 
+        const normalizedFullName =
+          parsed.fullName === 'Fabian Otieno' || !parsed.fullName
+            ? 'Safari Quest Agent Daniel Macharia'
+            : parsed.fullName;
+
         return {
           ...parsed,
+          fullName: normalizedFullName,
           currentTier,
           nextTier,
           tripsToNextTier,
@@ -442,7 +448,7 @@ export function getTravelerProfile(phoneOrId?: string): TravelerProfile {
       travelDate: new Date(Date.now() + 86400000 * 7).toISOString().split('T')[0],
       guestsCount: 2,
       totalAmountKES: 90000,
-      mpesaCode: 'TLL6608497',
+      mpesaCode: 'PBL714777',
       status: 'confirmed',
       bookedAt: new Date().toISOString(),
     },
@@ -450,7 +456,7 @@ export function getTravelerProfile(phoneOrId?: string): TravelerProfile {
 
   const profile: TravelerProfile = {
     travelerId: 'KQ-884210',
-    fullName: 'Fabian Otieno',
+    fullName: 'Safari Quest Agent Daniel Macharia',
     phone: phoneOrId || '0752632206',
     email: 'reservations@Kenya-Quest-Safari.com',
     totalTrips: defaultTrips,
@@ -538,7 +544,7 @@ export function simulateTravelerTrips(tripsCount: number, customName?: string): 
     { name: 'Nairobi National Park & City Tour', city: 'nairobi', price: 60000, date: '2026-01-15' },
     { name: 'Zanzibar Spice Island Sandbank Cruise', city: 'zanzibar', price: 108000, date: '2026-04-10' },
     { name: 'Dubai City Lights & Desert Dune Safari', city: 'dubai', price: 325000, date: '2026-07-05' },
-    { name: 'Cape Town, Table Mountain & Winelands', city: 'cape-town', price: 196000, date: '2026-09-18' },
+    { name: 'Cape Town, Table Mountain & Winelands', city: 'cape-town', price: 240000, date: '2026-09-18' },
     { name: 'Tokyo, Mount Fuji & Shinto Heritage', city: 'tokyo', price: 468000, date: '2026-10-24' },
     { name: 'Amboseli Elephant Sanctuary & Kilimanjaro', city: 'amboseli', price: 85000, date: '2026-12-02' },
   ];
@@ -569,7 +575,7 @@ export function simulateTravelerTrips(tripsCount: number, customName?: string): 
 
   const profile: TravelerProfile = {
     travelerId: 'KQ-884210',
-    fullName: customName || 'Fabian Otieno',
+    fullName: customName || 'Safari Quest Agent Daniel Macharia',
     phone: '0752632206',
     email: 'reservations@Kenya-Quest-Safari.com',
     totalTrips: count,

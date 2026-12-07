@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import QRCode from 'qrcode';
 import { QrCode, Maximize2, Download, Copy, Check, ShieldCheck, Smartphone } from 'lucide-react';
-import { OFFICIAL_TILL_NUMBER, OFFICIAL_BUSINESS_NAME } from '../data/toursData';
+import { OFFICIAL_PAYBILL_NUMBER, OFFICIAL_ACCOUNT_NUMBER, OFFICIAL_BUSINESS_NAME } from '../data/toursData';
 import { useLanguage } from '../context/LanguageContext';
 
 interface MpesaQrCodeCardProps {
@@ -9,12 +9,12 @@ interface MpesaQrCodeCardProps {
 }
 
 export const MpesaQrCodeCard: React.FC<MpesaQrCodeCardProps> = ({ onOpenFullModal }) => {
-  const { t } = useLanguage();
+  useLanguage();
   const [qrUrl, setQrUrl] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
-    const payload = `LIPA NA M-PESA BUY GOODS\nTill Number: ${OFFICIAL_TILL_NUMBER}\nMerchant: ${OFFICIAL_BUSINESS_NAME}\nZero Transaction Fees`;
+    const payload = `LIPA NA M-PESA PAYBILL\nPaybill Number: ${OFFICIAL_PAYBILL_NUMBER}\nAccount Number: ${OFFICIAL_ACCOUNT_NUMBER}\nMerchant: ${OFFICIAL_BUSINESS_NAME}\nZero Transaction Fees`;
     QRCode.toDataURL(payload, {
       width: 320,
       margin: 2,
@@ -30,7 +30,7 @@ export const MpesaQrCodeCard: React.FC<MpesaQrCodeCardProps> = ({ onOpenFullModa
 
   const handleCopy = () => {
     if (navigator?.clipboard) {
-      navigator.clipboard.writeText(OFFICIAL_TILL_NUMBER);
+      navigator.clipboard.writeText(`Paybill: ${OFFICIAL_PAYBILL_NUMBER} | Account: ${OFFICIAL_ACCOUNT_NUMBER}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -40,7 +40,7 @@ export const MpesaQrCodeCard: React.FC<MpesaQrCodeCardProps> = ({ onOpenFullModa
     if (!qrUrl) return;
     const a = document.createElement('a');
     a.href = qrUrl;
-    a.download = `SafariQuest_Mpesa_Till_${OFFICIAL_TILL_NUMBER}.png`;
+    a.download = `SafariQuest_Mpesa_Paybill_${OFFICIAL_PAYBILL_NUMBER}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -57,7 +57,7 @@ export const MpesaQrCodeCard: React.FC<MpesaQrCodeCardProps> = ({ onOpenFullModa
         {qrUrl ? (
           <img
             src={qrUrl}
-            alt={`M-Pesa Till ${OFFICIAL_TILL_NUMBER} QR Code`}
+            alt={`M-Pesa Paybill ${OFFICIAL_PAYBILL_NUMBER} QR Code`}
             className="w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-lg select-none"
           />
         ) : (
@@ -92,9 +92,9 @@ export const MpesaQrCodeCard: React.FC<MpesaQrCodeCardProps> = ({ onOpenFullModa
         </h4>
 
         <p className="text-xs text-slate-300 leading-relaxed">
-          Aim your Safaricom M-Pesa App camera to auto-fill Till{' '}
-          <strong className="text-emerald-300 font-mono">{OFFICIAL_TILL_NUMBER}</strong> for
-          immediate deposit or full payment.
+          Aim your Safaricom M-Pesa App camera for Paybill{' '}
+          <strong className="text-emerald-300 font-mono">{OFFICIAL_PAYBILL_NUMBER}</strong> &amp; Account{' '}
+          <strong className="text-emerald-300 font-mono">{OFFICIAL_ACCOUNT_NUMBER}</strong>.
         </p>
 
         {/* Actions row */}
@@ -126,7 +126,7 @@ export const MpesaQrCodeCard: React.FC<MpesaQrCodeCardProps> = ({ onOpenFullModa
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied Till' : 'Copy Till'}</span>
+            <span>{copied ? 'Copied Details' : 'Copy Paybill & Acc'}</span>
           </button>
         </div>
       </div>

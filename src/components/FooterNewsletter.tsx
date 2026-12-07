@@ -17,6 +17,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useNotifications } from '../context/NotificationContext';
 
 interface AlertTopic {
   id: string;
@@ -62,43 +63,19 @@ const ALERT_TOPICS: AlertTopic[] = [
   },
 ];
 
-const RECENT_LIVE_ALERTS = [
-  {
-    id: 'alt-1',
-    time: '2 hours ago',
-    timeSw: 'Masaa 2 yaliyopita',
-    timeFr: 'Il y a 2 heures',
-    text: 'Maasai Mara 3-Day Safari price dropped by 15% (Save KES 6,500 / $50)',
-    textSw: 'Safari ya Maasai Mara ya siku 3 imepunguzwa bei kwa 15% (Okoa KES 6,500)',
-    textFr: 'Safari 3 Jours Masai Mara : baisse de 15% (Économisez 6 500 KES / 50$)',
-    type: 'price',
-  },
-  {
-    id: 'alt-2',
-    time: '4 hours ago',
-    timeSw: 'Masaa 4 yaliyopita',
-    timeFr: 'Il y a 4 heures',
-    text: '2 Luxury Tented Camp Suites opened up for Great Migration season',
-    textSw: 'Vyumba 2 vya kambi ya kifahari vimefunguka kwa msimu wa Great Migration',
-    textFr: '2 suites en lodge de luxe rouvertes pour la saison de la Grande Migration',
-    type: 'availability',
-  },
-  {
-    id: 'alt-3',
-    time: 'Yesterday',
-    timeSw: 'Jana',
-    timeFr: 'Hier',
-    text: 'New 6-Day UAE Ultra-Luxury Honeymoon Package launched at $3,450 USD',
-    textSw: 'Kifurushi kipya cha Honeymoon cha UAE siku 6 kimezinduliwa kwa $3,450 USD',
-    textFr: 'Nouveau forfait Lune de Miel 6 Jours aux Émirats lancé à 3 450 $ USD',
-    type: 'special',
-  },
-];
-
 const PROMO_VOUCHER_CODE = 'SAFARI10';
 
 export const FooterNewsletter: React.FC = () => {
   const { language } = useLanguage();
+  const {
+    notifications,
+    isSubscribed,
+    permission,
+    isSubscribing,
+    enablePushNotifications,
+    sendTestNotification,
+    openDrawer,
+  } = useNotifications();
 
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -112,7 +89,7 @@ export const FooterNewsletter: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
-  const [sampleAlertSent, setSampleAlertSent] = useState<boolean>(false);
+  const [sampleAlertMessage, setSampleAlertMessage] = useState<string | null>(null);
 
   // Load saved subscription preferences from localStorage
   useEffect(() => {
@@ -145,7 +122,7 @@ export const FooterNewsletter: React.FC = () => {
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
 
@@ -185,24 +162,32 @@ export const FooterNewsletter: React.FC = () => {
     }
 
     setIsSubmitting(true);
+    try {
+      const payload = {
+        email: trimmedEmail,
+        phone: enableWhatsApp ? phone.trim() : null,
+        topics: selectedTopics,
+        frequency: alertFrequency,
+        subscribedAt: new Date().toISOString(),
+        voucherCode: PROMO_VOUCHER_CODE,
+      };
+      localStorage.setItem('safariquest_travel_alerts', JSON.stringify(payload));
+    } catch {
+      // Safe fallback
+    }
 
-    setTimeout(() => {
-      try {
-        const payload = {
-          email: trimmedEmail,
-          phone: enableWhatsApp ? phone.trim() : null,
-          topics: selectedTopics,
-          frequency: alertFrequency,
-          subscribedAt: new Date().toISOString(),
-          voucherCode: PROMO_VOUCHER_CODE,
-        };
-        localStorage.setItem('safariquest_travel_alerts', JSON.stringify(payload));
-      } catch {
-        // Safe fallback
-      }
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 600);
+    await enablePushNotifications({
+      priceDrops: selectedTopics.includes('price-drops'),
+      packageStatus:
+        selectedTopics.includes('safari-availability') ||
+        selectedTopics.includes('beach-coastal'),
+      specialOffers:
+        selectedTopics.includes('international-specials') ||
+        selectedTopics.includes('beach-coastal'),
+    });
+
+    setIsSubmitting(false);
+    setIsSuccess(true);
   };
 
   const handleCopyCode = async () => {
@@ -225,9 +210,12 @@ export const FooterNewsletter: React.FC = () => {
     }
   };
 
-  const handleSendSampleAlert = () => {
-    setSampleAlertSent(true);
-    setTimeout(() => setSampleAlertSent(false), 4000);
+  const handleSendRealTestPush = async () => {
+    const dispatched = await sendTestNotification();
+    if (dispatched) {
+      setSampleAlertMessage(`${dispatched.title}: ${dispatched.body}`);
+      setTimeout(() => setSampleAlertMessage(null), 5000);
+    }
   };
 
   const handleReset = () => {
@@ -319,41 +307,62 @@ export const FooterNewsletter: React.FC = () => {
                 </div>
               </div>
 
-              {/* Live Radar Ticker: Recent Real Alerts */}
-              <div className="pt-2">
+              {/* Live Radar Ticker: Real Alerts From Server */}
+              <div className="pt-2 space-y-2.5">
                 <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     <span className="flex items-center gap-1.5 text-emerald-400">
                       <Zap className="w-3 h-3 text-amber-400" />
                       <span>Recent Live Alerts Dispatched</span>
                     </span>
-                    <span className="flex items-center gap-1 text-emerald-400">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                      <span>Live Monitoring</span>
-                    </span>
+                    <button
+                      type="button"
+                      onClick={openDrawer}
+                      className="text-emerald-400 hover:underline cursor-pointer"
+                    >
+                      Open Alert Feed →
+                    </button>
                   </div>
                   <div className="space-y-1">
-                    {RECENT_LIVE_ALERTS.slice(0, 2).map((item) => {
-                      const text =
-                        language === 'sw'
-                          ? item.textSw
-                          : language === 'fr'
-                          ? item.textFr
-                          : item.text;
-                      const time =
-                        language === 'sw'
-                          ? item.timeSw
-                          : language === 'fr'
-                          ? item.timeFr
-                          : item.time;
-                      return (
-                        <div key={item.id} className="flex items-center justify-between text-xs text-slate-300">
-                          <span className="truncate pr-2">• {text}</span>
-                          <span className="text-[10px] text-slate-500 shrink-0 font-mono">{time}</span>
-                        </div>
-                      );
-                    })}
+                    {notifications.slice(0, 2).map((item) => (
+                      <div key={item.id} className="flex items-center justify-between text-xs text-slate-300">
+                        <span className="truncate pr-2">• {item.title}</span>
+                        <span className="text-[10px] text-slate-500 shrink-0 font-mono">
+                          {new Date(item.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                    ))}
                   </div>
+                </div>
+
+                {/* Instant 1-Click Browser Push Opt-In Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-emerald-950/50 border border-emerald-700/50">
+                  <div className="text-xs text-slate-200">
+                    <strong className="text-emerald-300 block">
+                      {isSubscribed && permission === 'granted'
+                        ? 'Browser Push Notifications Enabled'
+                        : 'Instant Browser Push Alerts'}
+                    </strong>
+                    <span className="text-[11px] text-slate-400">
+                      Get price drops & special offers straight to your device
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isSubscribing}
+                    onClick={() =>
+                      isSubscribed && permission === 'granted'
+                        ? void handleSendRealTestPush()
+                        : void enablePushNotifications()
+                    }
+                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  >
+                    {isSubscribing
+                      ? 'Enabling...'
+                      : isSubscribed && permission === 'granted'
+                      ? 'Send Test Push'
+                      : 'Allow Browser Push'}
+                  </button>
                 </div>
               </div>
             </div>
@@ -568,7 +577,7 @@ export const FooterNewsletter: React.FC = () => {
                   {PROMO_VOUCHER_CODE}
                 </span>
                 <span className="text-[10px] text-slate-400 block">
-                  Quote code at booking or on Safaricom Till 6608497
+                  Quote code at booking or on Safaricom Paybill 714777 (Acc: 0141784700)
                 </span>
               </div>
 
@@ -595,15 +604,15 @@ export const FooterNewsletter: React.FC = () => {
               </button>
             </div>
 
-            {/* Test Sample Alert Trigger & Reset */}
+            {/* Real Test Push Trigger & Reset */}
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs">
               <button
                 type="button"
-                onClick={handleSendSampleAlert}
+                onClick={() => void handleSendRealTestPush()}
                 className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer transition-colors"
               >
                 <Zap className="w-3.5 h-3.5 text-amber-400" />
-                <span>Test simulated price-drop alert</span>
+                <span>Send real test push notification</span>
               </button>
               <span className="text-slate-600">·</span>
               <button
@@ -615,12 +624,12 @@ export const FooterNewsletter: React.FC = () => {
               </button>
             </div>
 
-            {sampleAlertSent && (
-              <div className="p-3 rounded-xl bg-emerald-950/80 border border-emerald-500 text-left text-xs text-white max-w-lg mx-auto flex items-start gap-2.5 animate-bounce">
+            {sampleAlertMessage && (
+              <div className="p-3 rounded-xl bg-emerald-950/80 border border-emerald-500 text-left text-xs text-white max-w-lg mx-auto flex items-start gap-2.5">
                 <Bell className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-emerald-300">Simulated Alert Dispatched!</strong>
-                  <span>"🔔 FLASH ALERT: 3-Day Maasai Mara Sunrise Safari just dropped by KES 6,500! 3 vehicles remaining."</span>
+                  <strong className="block text-emerald-300">Push Notification Dispatched</strong>
+                  <span>{sampleAlertMessage}</span>
                 </div>
               </div>
             )}

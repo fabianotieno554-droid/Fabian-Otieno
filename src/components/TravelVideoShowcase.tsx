@@ -171,6 +171,7 @@ export const TravelVideoShowcase: React.FC<TravelVideoShowcaseProps> = ({
                   <img
                     src={video.posterUrl}
                     alt={title}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

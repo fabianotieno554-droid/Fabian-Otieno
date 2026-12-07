@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { CityDestination, Currency, TourPackage } from '../types/tour';
-import { formatCurrency } from '../utils/formatters';
-import { X, Sparkles, Check, ArrowRight, Calendar, Info, Clock, Camera } from 'lucide-react';
-import { OFFICIAL_TILL_NUMBER, TOUR_PACKAGES } from '../data/toursData';
+import { X, Sparkles, Check, ArrowRight, Calendar, Info, Clock, Camera, Volume2, Pause, Loader2 } from 'lucide-react';
+import { OFFICIAL_PAYBILL_NUMBER, OFFICIAL_ACCOUNT_NUMBER, TOUR_PACKAGES } from '../data/toursData';
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
+import { useAudioGuide } from '../context/AudioGuideContext';
 import { ItineraryViewer } from './ItineraryViewer';
 import { DestinationWeatherWidget } from './DestinationWeatherWidget';
 import { CityMasonryGallery } from './CityMasonryGallery';
@@ -11,6 +12,7 @@ import { CITY_GALLERY_IMAGES } from '../data/cityGalleryData';
 
 interface CityDetailsModalProps {
   city: CityDestination | null;
+  packages?: TourPackage[];
   currentCurrency: Currency;
   onClose: () => void;
   onBookCity: (city: CityDestination) => void;
@@ -20,6 +22,7 @@ interface CityDetailsModalProps {
 
 export const CityDetailsModal: React.FC<CityDetailsModalProps> = ({
   city,
+  packages = TOUR_PACKAGES,
   currentCurrency,
   onClose,
   onBookCity,
@@ -27,12 +30,18 @@ export const CityDetailsModal: React.FC<CityDetailsModalProps> = ({
   onAskAiAboutPackage,
 }) => {
   const { t } = useLanguage();
+  const { formatPrice, formatUsdPrice } = useCurrency();
+  const { activeTrack, isPlaying, isLoading, playCity } = useAudioGuide();
   const [activeTab, setActiveTab] = useState<'itinerary' | 'overview' | 'gallery'>('itinerary');
 
   if (!city) return null;
 
+  const isThisCity = activeTrack?.id === `city-${city.id}`;
+  const isCityPlaying = Boolean(isThisCity && isPlaying);
+  const isCityLoading = Boolean(isThisCity && isLoading);
+
   // Find matching packages for this city
-  const cityPackages = TOUR_PACKAGES.filter(
+  const cityPackages = packages.filter(
     (p) => p.cityId === city.id || p.cityName.toLowerCase().includes(city.name.toLowerCase())
   );
   const primaryPackage = cityPackages.length > 0 ? cityPackages[0] : null;
@@ -82,7 +91,7 @@ export const CityDetailsModal: React.FC<CityDetailsModalProps> = ({
                 {city.duration}
               </span>
               <span aria-hidden="true">·</span>
-              <span>Till {OFFICIAL_TILL_NUMBER}</span>
+              <span>Paybill {OFFICIAL_PAYBILL_NUMBER} · Acc {OFFICIAL_ACCOUNT_NUMBER}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
               {city.name}
@@ -261,7 +270,7 @@ export const CityDetailsModal: React.FC<CityDetailsModalProps> = ({
                     Booking & Payment
                   </h4>
                   <p className="text-xs font-medium text-slate-800 dark:text-slate-200">
-                    Lipa Na M-Pesa Till 6608497 (SafariQuest Tours & Travel Ltd). 30% deposit secures booking.
+                    Lipa Na M-Pesa Paybill {OFFICIAL_PAYBILL_NUMBER}, Account Number {OFFICIAL_ACCOUNT_NUMBER} (SafariQuest Tours & Travel Ltd). 30% deposit secures booking.
                   </p>
                 </div>
               </div>
@@ -288,18 +297,60 @@ export const CityDetailsModal: React.FC<CityDetailsModalProps> = ({
         <div className="p-5 sm:p-6 bg-slate-50 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
           <div>
             <span className="text-xs text-slate-500 dark:text-slate-400 block">{t.modals.startingFrom}</span>
-            <div className="text-2xl font-black text-slate-900 dark:text-white tabular-nums flex items-baseline gap-2">
-              <span>{formatCurrency(city.startingPriceKES, currentCurrency)}</span>
-              {city.id === 'dubai' && currentCurrency !== 'USD' && (
-                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">(1,250 USD)</span>
-              )}
-            </div>
+            {city.genderPricing ? (
+              <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tabular-nums flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span>
+                  {t.packages.maleRate}: {formatUsdPrice(city.genderPricing.maleUSD, currentCurrency)}
+                </span>
+                <span className="text-slate-400 text-sm">·</span>
+                <span>
+                  {t.packages.femaleRate}: {formatUsdPrice(city.genderPricing.femaleUSD, currentCurrency)}
+                </span>
+                {currentCurrency !== 'USD' && (
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    (${city.genderPricing.maleUSD.toLocaleString()} / ${city.genderPricing.femaleUSD.toLocaleString()} USD)
+                  </span>
+                )}
+              </div>
+            ) : city.fixedUsdPrice ? (
+              <div className="text-2xl font-black text-slate-900 dark:text-white tabular-nums flex items-baseline gap-2">
+                <span>{formatUsdPrice(city.fixedUsdPrice, currentCurrency)}</span>
+                {currentCurrency !== 'USD' && (
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    (${city.fixedUsdPrice.toLocaleString()} USD)
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="text-2xl font-black text-slate-900 dark:text-white tabular-nums flex items-baseline gap-2">
+                <span>{formatPrice(city.startingPriceKES, currentCurrency)}</span>
+              </div>
+            )}
             <div className="text-xs text-emerald-800 dark:text-emerald-400 font-semibold">
-              30% Deposit via Till {OFFICIAL_TILL_NUMBER}
+              {city.mealPlan ? `${city.mealPlan} Included · ` : ''}30% Deposit via Paybill {OFFICIAL_PAYBILL_NUMBER} · Acc {OFFICIAL_ACCOUNT_NUMBER}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => void playCity(city, true)}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 border ${
+                isCityPlaying
+                  ? 'bg-emerald-600 text-white border-emerald-500'
+                  : 'bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+              }`}
+            >
+              {isCityLoading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : isCityPlaying ? (
+                <Pause className="w-3.5 h-3.5 fill-current" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5" />
+              )}
+              <span>{isCityPlaying ? 'Pause Guide' : 'Listen Guide'}</span>
+            </button>
+
             <button
               type="button"
               onClick={onClose}

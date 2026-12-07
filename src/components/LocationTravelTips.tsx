@@ -525,7 +525,7 @@ export const LocationTravelTips: React.FC<LocationTravelTipsProps> = ({
                     <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400 space-y-1">
                       <strong className="text-emerald-400">SafariQuest Booking Note:</strong>
                       <p>
-                        For Kenya trips, all driver-guide and hotel gratuities can be settled in KES or USD, or seamlessly via Safaricom Till 6608497.
+                        For Kenya trips, all driver-guide and hotel gratuities can be settled in KES or USD, or seamlessly via Safaricom Paybill 714777 (Account 0141784700).
                       </p>
                     </div>
                   </div>

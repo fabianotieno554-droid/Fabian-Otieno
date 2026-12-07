@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public, non-PII user display profile metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["traveler", "agent", "admin"] },
+        "mfaEnabled": { "type": "boolean" },
+        "preferredCurrency": { "type": "string", "enum": ["KES", "USD", "EUR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "mfaEnabled", "preferredCurrency", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and security metadata accessible only to the owning user or admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "travelerId": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "totalTrips": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "travelerId", "totalTrips", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Traveler tour booking record with M-Pesa verification and update tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "cityId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "packageId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "packageName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "travelDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "guestsCount": { "type": "number" },
+        "totalAmountKES": { "type": "number" },
+        "depositAmountKES": { "type": "number" },
+        "paymentType": { "type": "string", "enum": ["full", "deposit"] },
+        "mpesaCode": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["confirmed", "pending_verification", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "revisionCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fullName",
+        "email",
+        "phone",
+        "cityId",
+        "packageId",
+        "packageName",
+        "travelDate",
+        "guestsCount",
+        "totalAmountKES",
+        "depositAmountKES",
+        "paymentType",
+        "status",
+        "revisionCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TourPackageOverride": {
+      "title": "TourPackageOverride",
+      "description": "Live catalog updates managed by SafariQuest administrators/agents",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "pricePerPersonKES": { "type": "number" },
+        "fixedUsdPrice": { "type": "number" },
+        "fixedEurPrice": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "nightsCount": { "type": "number" },
+        "mealPlan": { "type": "string", "maxLength": 100 },
+        "badge": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "featured": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "pricePerPersonKES", "durationDays", "description", "updatedBy", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authorized SafariQuest admin directory record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "CustomerRequirement": {
+      "title": "CustomerRequirement",
+      "description": "Multi-customer structured travel requirement, dietary/accessibility profile, quote lifecycle, and versioned audit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "category": { "type": "string", "enum": ["custom_safari", "group_event", "airport_vip", "visa_assistance", "honeymoon", "corporate_retreat", "special_assistance"] },
+        "priority": { "type": "string", "enum": ["standard", "urgent", "vip"] },
+        "status": { "type": "string", "enum": ["submitted", "in_review", "quoted", "confirmed", "fulfilled", "cancelled"] },
+        "destinations": { "type": "array" },
+        "preferredTravelDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "durationDays": { "type": "number" },
+        "adults": { "type": "number" },
+        "children": { "type": "number" },
+        "roomsNeeded": { "type": "number" },
+        "accommodationTier": { "type": "string", "enum": ["Luxury Lodge", "Tented Camp", "Beach Resort", "Boutique Hotel", "Budget Comfort"] },
+        "budgetKES": { "type": "number" },
+        "preferredCurrency": { "type": "string", "enum": ["KES", "USD", "EUR"] },
+        "dietaryNeeds": { "type": "array" },
+        "specialRequirements": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "quotedAmountKES": { "type": "number" },
+        "quotedNotes": { "type": "string", "maxLength": 800 },
+        "assignedAgentName": { "type": "string", "maxLength": 100 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "category",
+        "priority",
+        "status",
+        "destinations",
+        "preferredTravelDate",
+        "durationDays",
+        "adults",
+        "children",
+        "roomsNeeded",
+        "accommodationTier",
+        "budgetKES",
+        "preferredCurrency",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public display profile for authenticated users"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated PII profile subcollection readable/writable only by owner or admin"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Tour reservations owned by travelers and verified by admins"
+    },
+    "/tourPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/TourPackageOverride" },
+      "description": "Admin-managed live tour package updates"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role verification markers"
+    },
+    "/customerRequirements/{reqId}": {
+      "schema": { "$ref": "#/entities/CustomerRequirement" },
+      "description": "Multi-customer itinerary requirements, accessibility/dietary specs, and agent quotations"
+    }
+  }
+}

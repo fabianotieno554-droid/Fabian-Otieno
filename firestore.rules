@@ -1,0 +1,317 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default Deny Catch-All Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable Global Primitives & Hardened Validation Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'fabianotieno554@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUserPublic(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'mfaEnabled', 'preferredCurrency', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'mfaEnabled', 'preferredCurrency', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role in ['traveler', 'agent', 'admin']
+        && data.mfaEnabled is bool
+        && data.preferredCurrency in ['KES', 'USD', 'EUR']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'phone', 'travelerId', 'totalTrips', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'travelerId', 'totalTrips', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 32
+        && data.travelerId is string && data.travelerId.size() >= 3 && data.travelerId.size() <= 32
+        && data.totalTrips is number && data.totalTrips >= 0 && data.totalTrips <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'fullName', 'email', 'phone', 'cityId', 'packageId',
+          'packageName', 'travelDate', 'guestsCount', 'totalAmountKES',
+          'depositAmountKES', 'paymentType', 'status', 'revisionCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'fullName', 'email', 'phone', 'cityId', 'packageId',
+          'packageName', 'travelDate', 'guestsCount', 'travelerBreakdown',
+          'totalAmountKES', 'depositAmountKES', 'paymentType', 'mpesaCode',
+          'status', 'notes', 'revisionCount', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id)
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
+        && data.cityId is string && data.cityId.size() >= 1 && data.cityId.size() <= 64
+        && data.packageId is string && data.packageId.size() >= 1 && data.packageId.size() <= 64
+        && data.packageName is string && data.packageName.size() >= 2 && data.packageName.size() <= 200
+        && data.travelDate is string && data.travelDate.size() >= 8 && data.travelDate.size() <= 32
+        && data.guestsCount is number && data.guestsCount >= 1 && data.guestsCount <= 100
+        && data.totalAmountKES is number && data.totalAmountKES >= 0 && data.totalAmountKES <= 100000000
+        && data.depositAmountKES is number && data.depositAmountKES >= 0 && data.depositAmountKES <= 100000000
+        && data.paymentType in ['full', 'deposit']
+        && data.status in ['confirmed', 'pending_verification', 'cancelled']
+        && data.revisionCount is number && data.revisionCount >= 1 && data.revisionCount <= 1000
+        && (!('mpesaCode' in data) || (data.mpesaCode is string && data.mpesaCode.size() <= 32))
+        && (!('travelerBreakdown' in data) || (data.travelerBreakdown is string && data.travelerBreakdown.size() <= 200))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTourPackageOverride(data, packageId) {
+      return data.keys().hasAll(['id', 'title', 'pricePerPersonKES', 'durationDays', 'description', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'title', 'pricePerPersonKES', 'fixedUsdPrice', 'fixedEurPrice',
+          'durationDays', 'nightsCount', 'mealPlan', 'badge', 'description', 'featured', 'updatedBy', 'updatedAt'
+        ])
+        && data.id is string && data.id == packageId && isValidId(data.id)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.pricePerPersonKES is number && data.pricePerPersonKES >= 1000 && data.pricePerPersonKES <= 50000000
+        && (!('fixedUsdPrice' in data) || (data.fixedUsdPrice is number && data.fixedUsdPrice >= 1 && data.fixedUsdPrice <= 500000))
+        && (!('fixedEurPrice' in data) || (data.fixedEurPrice is number && data.fixedEurPrice >= 1 && data.fixedEurPrice <= 500000))
+        && data.durationDays is number && data.durationDays >= 1 && data.durationDays <= 60
+        && (!('nightsCount' in data) || (data.nightsCount is number && data.nightsCount >= 0 && data.nightsCount <= 60))
+        && (!('mealPlan' in data) || (data.mealPlan is string && data.mealPlan.size() <= 100))
+        && (!('badge' in data) || (data.badge is string && data.badge.size() <= 64))
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 800
+        && (!('featured' in data) || data.featured is bool)
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomerRequirement(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'customerName', 'customerEmail', 'customerPhone',
+          'category', 'priority', 'status', 'destinations', 'preferredTravelDate',
+          'durationDays', 'adults', 'children', 'roomsNeeded', 'accommodationTier',
+          'budgetKES', 'preferredCurrency', 'version', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'customerName', 'customerEmail', 'customerPhone',
+          'category', 'priority', 'status', 'destinations', 'preferredTravelDate',
+          'durationDays', 'adults', 'children', 'roomsNeeded', 'accommodationTier',
+          'budgetKES', 'preferredCurrency', 'dietaryNeeds', 'specialRequirements',
+          'notes', 'quotedAmountKES', 'quotedNotes', 'assignedAgentName',
+          'version', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id)
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+        && data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 160
+        && data.customerPhone is string && data.customerPhone.size() >= 5 && data.customerPhone.size() <= 32
+        && data.category in ['custom_safari', 'group_event', 'airport_vip', 'visa_assistance', 'honeymoon', 'corporate_retreat', 'special_assistance']
+        && data.priority in ['standard', 'urgent', 'vip']
+        && data.status in ['submitted', 'in_review', 'quoted', 'confirmed', 'fulfilled', 'cancelled']
+        && data.destinations is list && data.destinations.size() >= 1 && data.destinations.size() <= 10
+        && data.destinations[0] is string && data.destinations[0].size() >= 1 && data.destinations[0].size() <= 64
+        && data.preferredTravelDate is string && data.preferredTravelDate.size() >= 8 && data.preferredTravelDate.size() <= 32
+        && data.durationDays is number && data.durationDays >= 1 && data.durationDays <= 60
+        && data.adults is number && data.adults >= 1 && data.adults <= 100
+        && data.children is number && data.children >= 0 && data.children <= 100
+        && data.roomsNeeded is number && data.roomsNeeded >= 1 && data.roomsNeeded <= 50
+        && data.accommodationTier in ['Luxury Lodge', 'Tented Camp', 'Beach Resort', 'Boutique Hotel', 'Budget Comfort']
+        && data.budgetKES is number && data.budgetKES >= 5000 && data.budgetKES <= 100000000
+        && data.preferredCurrency in ['KES', 'USD', 'EUR']
+        && (!('dietaryNeeds' in data) || (data.dietaryNeeds is list && data.dietaryNeeds.size() <= 10 && (data.dietaryNeeds.size() == 0 || (data.dietaryNeeds[0] is string && data.dietaryNeeds[0].size() <= 48))))
+        && (!('specialRequirements' in data) || (data.specialRequirements is list && data.specialRequirements.size() <= 10 && (data.specialRequirements.size() == 0 || (data.specialRequirements[0] is string && data.specialRequirements[0].size() <= 64))))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('quotedAmountKES' in data) || (data.quotedAmountKES is number && data.quotedAmountKES >= 1000 && data.quotedAmountKES <= 100000000))
+        && (!('quotedNotes' in data) || (data.quotedNotes is string && data.quotedNotes.size() <= 800))
+        && (!('assignedAgentName' in data) || (data.assignedAgentName is string && data.assignedAgentName.size() <= 100))
+        && data.version is number && data.version >= 1 && data.version <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Connection Health Check Document (read-only)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public User Profiles (Non-PII)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublic(incoming(), userId)
+        && incoming().role == 'traveler'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUserPublic(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'mfaEnabled', 'preferredCurrency', 'updatedAt'])
+          )
+        );
+
+      // Split Collection PII Isolation
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(docId) && docId == 'profile'
+          && isOwner(userId)
+          && isValidUserPrivate(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(docId) && docId == 'profile'
+          && isValidUserPrivate(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'email', 'updatedAt'])
+            )
+          );
+      }
+    }
+
+    // Bookings Collection (Owner-scoped + Admin management + Terminal Lock)
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(bookingId)
+        && isVerifiedUser()
+        && isValidBooking(incoming())
+        && incoming().id == bookingId
+        && incoming().ownerId == request.auth.uid
+        && incoming().revisionCount == 1
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(bookingId)
+        && isVerifiedUser()
+        && isValidBooking(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            existing().ownerId == request.auth.uid
+            && existing().status != 'cancelled'
+            && incoming().revisionCount == existing().revisionCount + 1
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'travelDate', 'guestsCount', 'totalAmountKES', 'depositAmountKES',
+              'paymentType', 'mpesaCode', 'status', 'notes', 'revisionCount', 'updatedAt'
+            ])
+          )
+        );
+    }
+
+    // Multi-Customer Custom Requirements & Quotations (Owner-scoped + Admin Workflow)
+    match /customerRequirements/{reqId} {
+      allow get: if isValidId(reqId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(reqId)
+        && isVerifiedUser()
+        && isValidCustomerRequirement(incoming())
+        && incoming().id == reqId
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'submitted'
+        && incoming().version == 1
+        && !('quotedAmountKES' in incoming())
+        && !('quotedNotes' in incoming())
+        && !('assignedAgentName' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(reqId)
+        && isVerifiedUser()
+        && isValidCustomerRequirement(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            existing().ownerId == request.auth.uid
+            && existing().status != 'fulfilled'
+            && existing().status != 'cancelled'
+            && incoming().version == existing().version + 1
+            && incoming().status in [existing().status, 'cancelled']
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'destinations', 'preferredTravelDate', 'durationDays', 'adults', 'children',
+              'roomsNeeded', 'accommodationTier', 'budgetKES', 'preferredCurrency',
+              'dietaryNeeds', 'specialRequirements', 'notes', 'status', 'version', 'updatedAt'
+            ])
+          )
+        );
+    }
+
+    // Live Tour Package Updates (Public Read, Admin Write)
+    match /tourPackages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isValidId(packageId)
+        && isAdmin()
+        && isValidTourPackageOverride(incoming(), packageId)
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(packageId)
+        && isAdmin()
+        && isValidTourPackageOverride(incoming(), packageId)
+        && incoming().id == existing().id
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'pricePerPersonKES', 'fixedUsdPrice', 'fixedEurPrice',
+          'durationDays', 'nightsCount', 'mealPlan', 'badge', 'description', 'featured', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isValidId(packageId) && isAdmin();
+    }
+
+    // Admin Markers (Admin read-only via SDK)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+  }
+}

@@ -218,14 +218,12 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
     }
   };
 
-  const handleWhatsAppInquiry = () => {
-    const rawNumber = OFFICIAL_SUPPORT_PHONE.replace(/\D/g, '');
-    const cleanPhone = rawNumber.startsWith('0') ? `254${rawNumber.slice(1)}` : rawNumber;
-    const text = encodeURIComponent(
-      `Hello SafariQuest! I just watched your travel video of "${localizedTitle}" in ${localizedLocation}. I'd love to inquire about availability, hotel rates, and custom itineraries for my upcoming travel party.`
-    );
-    window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
-  };
+  const rawNumber = OFFICIAL_SUPPORT_PHONE.replace(/\D/g, '');
+  const cleanPhone = rawNumber.startsWith('0') ? `254${rawNumber.slice(1)}` : rawNumber;
+  const whatsappText = encodeURIComponent(
+    `Hello SafariQuest! I just watched your travel video of "${localizedTitle}" in ${localizedLocation}. I'd love to inquire about availability, hotel rates, and custom itineraries for my upcoming travel party.`
+  );
+  const whatsappInquiryUrl = `https://wa.me/${cleanPhone}?text=${whatsappText}`;
 
   const getCategoryLabel = (category: string) => {
     switch (category) {
@@ -453,6 +451,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                           <img
                             src={ch.thumbnailUrl}
                             alt={chName}
+                            referrerPolicy="no-referrer"
                             className="w-full h-full object-cover group-hover/ch:scale-105 transition-transform"
                           />
                           {isActive && (
@@ -504,7 +503,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 {localizedTitle}
               </h3>
 
-              {/* Hotel Tour Inside Spaces Spec Card (if chapters exist) */}
+              {/* Interactive Spaces / Scenes Spec Card (if chapters exist) */}
               {video.chapters && video.chapters.length > 0 && (
                 <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
@@ -513,26 +512,23 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                       <span>Tour Inside Highlights</span>
                     </span>
                     <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">
-                      4 Spaces
+                      {video.chapters.length} Spaces
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
-                    <div className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1 shrink-0" />
-                      <span><strong>Reception:</strong> Teak concierge & welcome hall</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1 shrink-0" />
-                      <span><strong>Rooms:</strong> Canopy suite & balcony tub</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1 shrink-0" />
-                      <span><strong>Lodge:</strong> Stone fireplace & dining</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1 shrink-0" />
-                      <span><strong>View:</strong> Sunset infinity pool & savanna</span>
-                    </div>
+                    {video.chapters.map((ch) => (
+                      <div key={ch.id} className="flex items-start gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1 shrink-0" />
+                        <span>
+                          <strong>{ch.tag}:</strong>{' '}
+                          {language === 'sw'
+                            ? ch.nameSw || ch.name
+                            : language === 'fr'
+                            ? ch.nameFr || ch.name
+                            : ch.name}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -590,14 +586,15 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 <span>{t.videos.quickBook}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleWhatsAppInquiry}
+              <a
+                href={whatsappInquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>WhatsApp</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>

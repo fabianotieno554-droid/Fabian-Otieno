@@ -2,6 +2,11 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { CurrencyProvider } from './context/CurrencyContext';
+import { AuthProvider } from './context/AuthContext';
+import { NotificationProvider } from './context/NotificationContext';
+import { AudioGuideProvider } from './context/AudioGuideContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 import { registerSW } from 'virtual:pwa-register';
 
@@ -19,9 +24,19 @@ registerSW({
 });
 
 createRoot(document.getElementById('root')!).render(
-  <ThemeProvider>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
-  </ThemeProvider>
+  <ErrorBoundary>
+    <ThemeProvider>
+      <LanguageProvider>
+        <CurrencyProvider>
+          <AuthProvider>
+            <NotificationProvider>
+              <AudioGuideProvider>
+                <App />
+              </AudioGuideProvider>
+            </NotificationProvider>
+          </AuthProvider>
+        </CurrencyProvider>
+      </LanguageProvider>
+    </ThemeProvider>
+  </ErrorBoundary>
 );

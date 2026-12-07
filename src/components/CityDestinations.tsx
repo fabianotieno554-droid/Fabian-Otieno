@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { CityDestination, Currency } from '../types/tour';
-import { formatCurrency } from '../utils/formatters';
-import { ArrowRight, Clock, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Sparkles, Volume2, Pause, Loader2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
+import { useAudioGuide } from '../context/AudioGuideContext';
 
 interface CityDestinationsProps {
   cities: CityDestination[];
@@ -23,6 +24,8 @@ export const CityDestinations: React.FC<CityDestinationsProps> = ({
 }) => {
   const [imageErrorMap, setImageErrorMap] = useState<Record<string, boolean>>({});
   const { t } = useLanguage();
+  const { formatPrice, formatUsdPrice } = useCurrency();
+  const { activeTrack, isPlaying, isLoading, playCity } = useAudioGuide();
 
   const filteredCities = selectedFilter === 'all'
     ? cities
@@ -90,16 +93,40 @@ export const CityDestinations: React.FC<CityDestinationsProps> = ({
               key={city.id}
               className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group"
             >
-              {/* City Image Container with Aspect Ratio 4:3 */}
-              <div className="relative aspect-4/3 overflow-hidden bg-slate-900">
+              {/* City Image Container with Responsive Height & Aspect Ratio 4:3 */}
+              <div
+                className={`relative w-full overflow-hidden bg-slate-900 ${
+                  city.id === 'nairobi'
+                    ? 'h-64 rounded-xl'
+                    : 'h-56 sm:h-64 md:h-60 lg:h-64 aspect-4/3'
+                }`}
+              >
                 {!hasImgError ? (
-                  <img
-                    src={city.image}
-                    alt={`${city.name}, ${city.country}`}
-                    referrerPolicy="no-referrer"
-                    onError={() => handleImageError(city.id)}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+                  city.id === 'nairobi' ? (
+                    <a
+                      href="https://images.trvl-media.com/place/178290/2eb789d7-20a3-45da-9fab-790a820f2cd3.jpg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Open Nairobi Skyline image"
+                      className="block w-full h-64"
+                    >
+                      <img
+                        src="https://images.trvl-media.com/place/178290/2eb789d7-20a3-45da-9fab-790a820f2cd3.jpg"
+                        alt="Nairobi Skyline"
+                        referrerPolicy="no-referrer"
+                        onError={() => handleImageError(city.id)}
+                        className="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      src={city.image}
+                      alt={`${city.name}, ${city.country}`}
+                      referrerPolicy="no-referrer"
+                      onError={() => handleImageError(city.id)}
+                      className="w-full h-full aspect-4/3 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-emerald-900 to-slate-900 text-white text-center">
                     <MapPin className="w-8 h-8 text-emerald-400 mb-2" />
@@ -111,12 +138,45 @@ export const CityDestinations: React.FC<CityDestinationsProps> = ({
                 {/* Subtle contrast scrim with country text */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
 
-                {/* Location badge */}
-                <div className="absolute top-4 left-4 bg-slate-950/60 backdrop-blur-md px-3 py-1 rounded-md text-xs font-semibold text-white border border-white/10">
-                  {city.country} · {city.region}
+                {/* Location badge & Listen Audio Host button */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+                  <div className="bg-slate-950/60 backdrop-blur-md px-3 py-1 rounded-md text-xs font-semibold text-white border border-white/10">
+                    {city.country} · {city.region}
+                  </div>
+
+                  {(() => {
+                    const isThisCity = activeTrack?.id === `city-${city.id}`;
+                    const isCityPlaying = isThisCity && isPlaying;
+                    const isCityLoading = isThisCity && isLoading;
+                    return (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          void playCity(city, true);
+                        }}
+                        aria-label={`Listen to ${city.name} package overview`}
+                        title={`Listen to ${city.name} package guide`}
+                        className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold backdrop-blur-md border transition cursor-pointer shadow-xs ${
+                          isCityPlaying
+                            ? 'bg-emerald-600 text-white border-emerald-400'
+                            : 'bg-slate-950/70 hover:bg-emerald-700 text-white border-white/15'
+                        }`}
+                      >
+                        {isCityLoading ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : isCityPlaying ? (
+                          <Pause className="w-3.5 h-3.5 fill-current" />
+                        ) : (
+                          <Volume2 className="w-3.5 h-3.5 text-emerald-300" />
+                        )}
+                        <span>{isCityPlaying ? 'Pause' : 'Listen'}</span>
+                      </button>
+                    );
+                  })()}
                 </div>
 
-                <div className="absolute bottom-4 left-4 right-4 text-white">
+                <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
                   <div className="text-xl font-extrabold tracking-tight drop-shadow-xs">
                     {city.name}
                   </div>
@@ -144,16 +204,35 @@ export const CityDestinations: React.FC<CityDestinationsProps> = ({
                   </div>
 
                   {/* Metadata Row */}
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-3 border-y border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-3 border-y border-slate-100 dark:border-slate-800">
                     <span className="inline-flex items-center gap-1 font-medium">
                       <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                       {city.duration}
                     </span>
+                    {city.mealPlan && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">
+                          {city.mealPlan}
+                        </span>
+                      </>
+                    )}
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-emerald-800 dark:text-emerald-400">
-                      {t.destinations.from} {formatCurrency(city.startingPriceKES, currentCurrency)}
-                      {city.id === 'dubai' && currentCurrency !== 'USD' && ' (1,250 USD)'}
-                    </span>
+                    {city.genderPricing ? (
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-400 tabular-nums">
+                        {t.packages.maleRate}: {formatUsdPrice(city.genderPricing.maleUSD, currentCurrency)} · {t.packages.femaleRate}: {formatUsdPrice(city.genderPricing.femaleUSD, currentCurrency)}
+                        {currentCurrency !== 'USD' && ` ($${city.genderPricing.maleUSD}/$${city.genderPricing.femaleUSD} USD)`}
+                      </span>
+                    ) : city.fixedUsdPrice ? (
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-400 tabular-nums">
+                        {t.destinations.from} {formatUsdPrice(city.fixedUsdPrice, currentCurrency)}
+                        {currentCurrency !== 'USD' && ` ($${city.fixedUsdPrice.toLocaleString()} USD)`}
+                      </span>
+                    ) : (
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-400 tabular-nums">
+                        {t.destinations.from} {formatPrice(city.startingPriceKES, currentCurrency)}
+                      </span>
+                    )}
                   </div>
                 </div>
 

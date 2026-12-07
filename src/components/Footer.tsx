@@ -1,20 +1,23 @@
 import {
-  OFFICIAL_TILL_NUMBER,
+  OFFICIAL_PAYBILL_NUMBER,
+  OFFICIAL_ACCOUNT_NUMBER,
   OFFICIAL_BUSINESS_NAME,
   OFFICIAL_SUPPORT_PHONE,
   OFFICIAL_SUPPORT_EMAIL,
   OFFICIAL_WEBSITE_DOMAIN,
   OFFICIAL_WEBSITE_URL,
 } from '../data/toursData';
-import { Compass, Phone, Mail, MapPin, Globe, Award } from 'lucide-react';
+import { Compass, Phone, Mail, MapPin, Globe, Award, UserCheck, QrCode, Settings } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { FooterNewsletter } from './FooterNewsletter';
 
 interface FooterProps {
   onOpenProfile?: () => void;
+  onOpenFacebookQr?: () => void;
+  onOpenSettings?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenProfile, onOpenFacebookQr, onOpenSettings }) => {
   const { t } = useLanguage();
 
   return (
@@ -55,12 +58,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
                 </a>
               </li>
               <li>
+                <a href="#journals" className="hover:text-white transition-colors">
+                  {t.nav.journals}
+                </a>
+              </li>
+              <li>
                 <a href="#videos" className="hover:text-white transition-colors">
                   {t.nav.videos}
                 </a>
               </li>
               <li>
-                <a href="#till" className="hover:text-white transition-colors">
+                <a href="#paybill" className="hover:text-white transition-colors">
                   {t.nav.tillPayment}
                 </a>
               </li>
@@ -91,6 +99,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
                   </button>
                 </li>
               )}
+              {onOpenSettings && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenSettings}
+                    className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer"
+                  >
+                    <Settings className="w-3.5 h-3.5" />
+                    <span>Security, MFA, VPN &amp; Proxy Settings</span>
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -100,6 +120,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
               {t.footer.directContact}
             </h4>
             <ul className="space-y-2.5">
+              <li className="flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>
+                  Safari Quest Agent: <strong className="text-white">Daniel Macharia</strong>
+                </span>
+              </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <span>The Mirage Tower 2, Chiromo Road, Westlands, Nairobi, Kenya</span>
@@ -125,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
                 <Mail className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span>{OFFICIAL_SUPPORT_EMAIL}</span>
               </li>
-              <li className="pt-2">
+              <li className="pt-2 space-y-2">
                 <a
                   href="https://www.facebook.com/SafariQuestToursKe"
                   target="_blank"
@@ -137,27 +163,42 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
                   </svg>
                   <span>Facebook: @SafariQuestToursKe</span>
                 </a>
+                {onOpenFacebookQr && (
+                  <div>
+                    <button
+                      type="button"
+                      onClick={onOpenFacebookQr}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-950/60 hover:bg-blue-900/70 text-blue-300 border border-blue-800/70 text-[11px] font-bold transition-colors cursor-pointer"
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>Facebook QR Code</span>
+                    </button>
+                  </div>
+                )}
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Official Till Details */}
+          {/* Col 4: Official Paybill Details */}
           <div>
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4">
               {t.footer.officialPayment}
             </h4>
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
               <span className="text-[11px] text-slate-400 uppercase tracking-wider block">
-                Safaricom Buy Goods Till
+                Safaricom Lipa Na M-Pesa Paybill
               </span>
               <div className="text-2xl font-mono font-black text-emerald-400 select-all">
-                {OFFICIAL_TILL_NUMBER}
+                {OFFICIAL_PAYBILL_NUMBER}
               </div>
               <div className="text-[11px] text-slate-300">
-                {t.footer.merchant}: <span className="text-white font-semibold">{OFFICIAL_BUSINESS_NAME}</span>
+                Account No: <span className="text-emerald-400 font-mono font-bold select-all">{OFFICIAL_ACCOUNT_NUMBER}</span>
+              </div>
+              <div className="text-[11px] text-slate-300">
+                {t.footer.merchant} <span className="text-white font-semibold">{OFFICIAL_BUSINESS_NAME}</span>
               </div>
               <p className="text-[10px] text-slate-500 leading-normal pt-1">
-                {t.footer.zeroCharges}. Direct helpline: <strong className="text-emerald-400">{OFFICIAL_SUPPORT_PHONE}</strong>
+                {t.footer.zeroCharges} <strong className="text-emerald-400">{OFFICIAL_SUPPORT_PHONE}</strong>
               </p>
             </div>
           </div>

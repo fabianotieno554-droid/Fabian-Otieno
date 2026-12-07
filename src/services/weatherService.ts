@@ -154,6 +154,36 @@ export const DESTINATION_GEOS: Record<string, DestinationGeo> = {
       { code: 61, max: 18, min: 12, rainProb: 60, wind: 16 },
     ],
   },
+  india: {
+    lat: 28.6139,
+    lon: 77.2090,
+    timezone: 'Asia/Kolkata',
+    defaultPackingTip: 'Warm sunny sightseeing across Delhi, Agra & Jaipur. Bring breathable cotton layers, modest shoulder/knee cover for temples, and sunblock.',
+    defaultPackingTipSw: 'Jua zuri la kutalii Delhi, Agra na Jaipur. Beba nguo nyepesi za pamba, mavazi ya heshima kwa mahekalu, na mafuta ya jua.',
+    defaultPackingTipFr: 'Journées ensoleillées à Delhi, Agra et Jaipur. Prévoyez du coton respirant, des tenues couvrantes pour les temples et de la crème solaire.',
+    fallbackCurrentTemp: 28,
+    fallbackWeatherCode: 1,
+    fallbackDaily: [
+      { code: 1, max: 30, min: 18, rainProb: 10, wind: 11 },
+      { code: 0, max: 31, min: 19, rainProb: 5, wind: 10 },
+      { code: 1, max: 29, min: 18, rainProb: 15, wind: 12 },
+    ],
+  },
+  berlin: {
+    lat: 52.5200,
+    lon: 13.4050,
+    timezone: 'Europe/Berlin',
+    defaultPackingTip: 'Crisp European city climate. Pack comfortable walking shoes for museum boulevards, layered knitwear, and a light rainproof coat.',
+    defaultPackingTipSw: 'Hali ya hewa ya baridi kiasi Ulaya. Beba viatu vya kutembea mijini, sweta ya tabaka, na koti jepesi la kuzuia mvua.',
+    defaultPackingTipFr: 'Climat urbain tempéré. Chaussures de marche confortables, couches chaudes et imperméable léger conseillés.',
+    fallbackCurrentTemp: 14,
+    fallbackWeatherCode: 2,
+    fallbackDaily: [
+      { code: 2, max: 16, min: 8, rainProb: 25, wind: 16 },
+      { code: 1, max: 17, min: 9, rainProb: 15, wind: 14 },
+      { code: 61, max: 13, min: 7, rainProb: 55, wind: 19 },
+    ],
+  },
 };
 
 export interface WeatherConditionInfo {

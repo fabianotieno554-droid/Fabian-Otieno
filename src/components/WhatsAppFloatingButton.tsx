@@ -8,7 +8,7 @@ interface WhatsAppFloatingButtonProps {
 
 export const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({
   phoneNumber = '254752632206',
-  defaultMessage = "Hello SafariQuest, I would like to inquire about booking a tour or paying via Till 6608497.",
+  defaultMessage = "Hello SafariQuest, I would like to inquire about booking a tour or paying via Paybill 714777 (Account 0141784700).",
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const { t } = useLanguage();

@@ -119,14 +119,12 @@ export const CityMasonryGallery: React.FC<CityMasonryGalleryProps> = ({
     }
   };
 
-  const handleShareWhatsApp = () => {
-    const rawNumber = OFFICIAL_SUPPORT_PHONE.replace(/\D/g, '');
-    const cleanPhone = rawNumber.startsWith('0') ? `254${rawNumber.slice(1)}` : rawNumber;
-    const msg = encodeURIComponent(
-      `Hello SafariQuest! I'd like to submit my travel photos from ${cityName} to be featured in the official tour gallery. Here is my Till payment receipt #6608497.`
-    );
-    window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');
-  };
+  const rawNumber = OFFICIAL_SUPPORT_PHONE.replace(/\D/g, '');
+  const cleanPhone = rawNumber.startsWith('0') ? `254${rawNumber.slice(1)}` : rawNumber;
+  const whatsappMsg = encodeURIComponent(
+    `Hello SafariQuest! I'd like to submit my travel photos from ${cityName} to be featured in the official tour gallery. Here is my Paybill 714777 (Account 0141784700) payment receipt.`
+  );
+  const whatsappShareUrl = `https://wa.me/${cleanPhone}?text=${whatsappMsg}`;
 
   return (
     <div className="space-y-6">
@@ -272,14 +270,15 @@ export const CityMasonryGallery: React.FC<CityMasonryGalleryProps> = ({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleShareWhatsApp}
+        <a
+          href={whatsappShareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-xs flex items-center justify-center gap-2 shrink-0 cursor-pointer"
         >
           <MessageCircle className="w-4 h-4" />
           <span>{t.modals.shareOnWhatsApp}</span>
-        </button>
+        </a>
       </div>
 
       {/* Lightbox Modal */}

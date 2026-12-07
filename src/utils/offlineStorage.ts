@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BookingSubmission } from '../types/tour';
 import { LOCATION_TRAVEL_TIPS, DestinationTip } from '../data/travelTipsData';
-import { OFFICIAL_TILL_NUMBER, OFFICIAL_BUSINESS_NAME } from '../data/toursData';
 
 const OFFLINE_RECEIPTS_KEY = 'safariquest_offline_receipts';
 const OFFLINE_TRAVEL_TIPS_KEY = 'safariquest_offline_travel_tips';
@@ -43,7 +42,7 @@ export function useOnlineStatus(): boolean {
 export function getDefaultOfflineBooking(): BookingSubmission {
   return {
     id: 'SQ-660849',
-    fullName: 'Fabian Otieno',
+    fullName: 'Safari Quest Agent Daniel Macharia',
     email: 'reservations@Kenya-Quest-Safari.com',
     phone: '0752632206',
     cityId: 'maasai-mara',
@@ -54,7 +53,7 @@ export function getDefaultOfflineBooking(): BookingSubmission {
     totalAmountKES: 90000,
     depositAmountKES: 27000,
     paymentType: 'deposit',
-    mpesaCode: 'TLL6608497',
+    mpesaCode: 'PBL714777',
     status: 'confirmed',
     createdAt: new Date().toISOString(),
     notes: 'Vegetarian meals preferred. Safari pickup at Westlands.',

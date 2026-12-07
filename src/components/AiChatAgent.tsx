@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Zap,
 } from 'lucide-react';
-import { OFFICIAL_TILL_NUMBER, OFFICIAL_SUPPORT_PHONE } from '../data/toursData';
+import { OFFICIAL_PAYBILL_NUMBER, OFFICIAL_ACCOUNT_NUMBER, OFFICIAL_SUPPORT_PHONE } from '../data/toursData';
 
 interface ChatMessage {
   id: string;
@@ -22,12 +22,12 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-welcome',
     sender: 'agent',
-    text: `Jambo & Welcome! 🦁 I am your SafariQuest AI Travel Concierge.
+    text: `Jambo & Welcome! 🦁 I am **Safari Quest Agent Daniel Macharia**, your personal tour guide & travel concierge.
 
 Feel free to ask me about:
 - **Safari Itineraries:** Day-by-day schedules for Nairobi, Maasai Mara, Mombasa, Cape Town, Dubai, Tokyo, and Miami.
-- **Tour Pricing & Inclusions:** Nairobi (30,000 KES), Mombasa (50,000 KES), Mara (45,000 KES), Dubai ($1,250), Tokyo ($1,800).
-- **Payment & Booking:** How to pay 30% deposit via **Till 6608497**.
+- **Tour Pricing & Inclusions:** Nairobi (30,000 KES), Mombasa (50,000 KES), Mara (45,000 KES), Dubai ($1,450), Tokyo ($1,800).
+- **Payment & Booking:** How to pay 30% deposit via **Paybill ${OFFICIAL_PAYBILL_NUMBER}** (Account **${OFFICIAL_ACCOUNT_NUMBER}**).
 - **Multilingual Support:** I can chat in English, Kiswahili, Français, Deutsch, Español, and more!
 
 How can I help you plan your journey today?`,
@@ -37,7 +37,7 @@ How can I help you plan your journey today?`,
 
 const QUICK_PROMPTS = [
   'Best time for Maasai Mara migration?',
-  'How do I pay deposit with Till 6608497?',
+  `How do I pay deposit with Paybill ${OFFICIAL_PAYBILL_NUMBER}?`,
   'What is included in the 4-Day Mombasa trip?',
   'Tell me about Dubai & Tokyo packages',
   'Ratiba ya Nairobi kwa Kiswahili',
@@ -61,18 +61,18 @@ function getLocalSafariResponse(userText: string): string {
     lower.includes('safari')
   ) {
     if (lower.includes('nairobi')) {
-      return `Jambo! Safari ya **Nairobi National Park & Wildlife Sanctuary (Siku 2)** ni **30,000 KES** tu kwa kila mtu.\n\n**Ratiba ya Siku kwa Siku:**\n- **Siku ya 1:** Mchezo wa asubuhi katika Mbuga ya Wanyama ya Nairobi (simba na vifaru weusi dhidi ya majumba marefu), watoto wa tembo wa David Sheldrick, kulisha twiga Giraffe Centre, na chakula cha jioni Bomas of Kenya.\n- **Siku ya 2:** Makumbusho ya Kitaifa ya Kenya, kahawa maalum Gigiri, maporomoko ya Karura Forest, na soko la Maasai.\n\nLipa amana ya 30% (9,000 KES) kupitia **Till 6608497** (SafariQuest Tours & Travel Ltd). Wasiliana nasi kwa WhatsApp **0752632206**!`;
+      return `Jambo! Safari ya **Nairobi National Park & Wildlife Sanctuary (Siku 2)** ni **30,000 KES** tu kwa kila mtu.\n\n**Ratiba ya Siku kwa Siku:**\n- **Siku ya 1:** Mchezo wa asubuhi katika Mbuga ya Wanyama ya Nairobi (simba na vifaru weusi dhidi ya majumba marefu), watoto wa tembo wa David Sheldrick, kulisha twiga Giraffe Centre, na chakula cha jioni Bomas of Kenya.\n- **Siku ya 2:** Makumbusho ya Kitaifa ya Kenya, kahawa maalum Gigiri, maporomoko ya Karura Forest, na soko la Maasai.\n\nLipa amana ya 30% (9,000 KES) kupitia **Paybill ${OFFICIAL_PAYBILL_NUMBER}** (Account **${OFFICIAL_ACCOUNT_NUMBER}** - SafariQuest Tours & Travel Ltd). Wasiliana nasi kwa WhatsApp **0752632206**!`;
     }
     if (lower.includes('mombasa') || lower.includes('malindi') || lower.includes('diani')) {
-      return `Karibu Pwani! Likizo ya **Mombasa, Malindi na Diani Beach (Siku 4 / Usiku 3)** ni **50,000 KES** kwa kila mtu.\n\n**Vivutio Vikuu:**\n- Hifadhi ya Bahari ya Watamu na Pomboo (dolphins)\n- Mnara wa kihistoria wa Vasco da Gama (1498) na Ngome ya Fort Jesus\n- Kisiwa cha Wasini na chakula cha vyakula vya baharini\n- Malazi ya kifahari ufukweni mwa Diani\n\nLipa amana kupitia **Till 6608497**. Piga simu au WhatsApp **0752632206**!`;
+      return `Karibu Pwani! Likizo ya **Mombasa, Malindi na Diani Beach (Siku 4 / Usiku 3)** ni **50,000 KES** kwa kila mtu.\n\n**Vivutio Vikuu:**\n- Hifadhi ya Bahari ya Watamu na Pomboo (dolphins)\n- Mnara wa kihistoria wa Vasco da Gama (1498) na Ngome ya Fort Jesus\n- Kisiwa cha Wasini na chakula cha vyakula vya baharini\n- Malazi ya kifahari ufukweni mwa Diani\n\nLipa amana kupitia **Paybill ${OFFICIAL_PAYBILL_NUMBER}** (Account **${OFFICIAL_ACCOUNT_NUMBER}**). Piga simu au WhatsApp **0752632206**!`;
     }
     if (lower.includes('mara') || lower.includes('maasai')) {
-      return `Karibu Maasai Mara! Safari ya **Maasai Mara Big Five Migration (Siku 3 / Usiku 2)** ni **45,000 KES** kwa kila mtu.\n\nInajumuisha:\n- Gari la 4x4 Land Cruiser lenye paa la picha\n- Kambi ya kifahari ya Keekorok au Mara Serena\n- Malazi na milo yote (Full Board)\n- Viingilio vyote vya mbuga ya KWS & Mara Reserve\n\nKuhifadhi nafasi, tuma amana kupitia M-Pesa **Till 6608497**!`;
+      return `Karibu Maasai Mara! Safari ya **Maasai Mara Big Five Migration (Siku 3 / Usiku 2)** ni **45,000 KES** kwa kila mtu.\n\nInajumuisha:\n- Gari la 4x4 Land Cruiser lenye paa la picha\n- Kambi ya kifahari ya Keekorok au Mara Serena\n- Malazi na milo yote (Full Board)\n- Viingilio vyote vya mbuga ya KWS & Mara Reserve\n\nKuhifadhi nafasi, tuma amana kupitia M-Pesa **Paybill ${OFFICIAL_PAYBILL_NUMBER}** (Account **${OFFICIAL_ACCOUNT_NUMBER}**)!`;
     }
-    if (lower.includes('till') || lower.includes('lipa') || lower.includes('mpesa')) {
-      return `Jinsi ya kulipa kupitia M-Pesa:\n1. Fungua M-Pesa kisha chagua **Lipa Na M-Pesa**.\n2. Chagua **Buy Goods and Services**.\n3. Weka Till Number: **6608497** (*SafariQuest Tours & Travel Ltd*).\n4. Weka amana ya 30% au kiasi kamili.\n5. Weka PIN na uthibitishe.\n\nUkishalipa, weka nambari ya uthibitisho kwenye tovuti yetu au tutumie WhatsApp **0752632206** kwa tikiti ya haraka!`;
+    if (lower.includes('paybill') || lower.includes('account') || lower.includes('lipa') || lower.includes('mpesa')) {
+      return `Jinsi ya kulipa kupitia M-Pesa:\n1. Fungua M-Pesa kisha chagua **Lipa Na M-Pesa**.\n2. Chagua **Pay Bill**.\n3. Weka Business Number: **${OFFICIAL_PAYBILL_NUMBER}**.\n4. Weka Account Number: **${OFFICIAL_ACCOUNT_NUMBER}** (*SafariQuest Tours & Travel Ltd*).\n5. Weka amana ya 30% au kiasi kamili.\n6. Weka PIN na uthibitishe.\n\nUkishalipa, weka nambari ya uthibitisho kwenye tovuti yetu au tutumie WhatsApp **0752632206** kwa tikiti ya haraka!`;
     }
-    return `Jambo na Karibu SafariQuest Tours & Travel! 🦁\n\nTuna vifurushi vifuatavyo:\n- **Nairobi City & Wildlife (Siku 2):** 30,000 KES\n- **Mombasa & Malindi Beach (Siku 4):** 50,000 KES\n- **Maasai Mara Big Five (Siku 3):** 45,000 KES\n- **Dubai City & Desert (Siku 5):** 1,250 USD\n- **Tokyo & Mount Fuji (Siku 6):** 1,800 USD\n- **Miami & Everglades (Siku 6):** 1,500 USD\n\nMalipo yote yanalindwa kupitia M-Pesa **Till 6608497**. Je, ungependa ratiba ya safari ipi? Tupigie **0752632206**!`;
+    return `Jambo na Karibu SafariQuest Tours & Travel! 🦁\n\nTuna vifurushi vifuatavyo:\n- **Nairobi City & Wildlife (Siku 2):** 30,000 KES\n- **Mombasa & Malindi Beach (Siku 4):** 50,000 KES\n- **Maasai Mara Big Five (Siku 3):** 45,000 KES\n- **Dubai City & Desert (Siku 5):** 1,450 USD\n- **Tokyo & Mount Fuji (Siku 6):** 1,800 USD\n- **Miami & Everglades (Siku 6):** 1,500 USD\n\nMalipo yote yanalindwa kupitia M-Pesa **Paybill ${OFFICIAL_PAYBILL_NUMBER}** (Account **${OFFICIAL_ACCOUNT_NUMBER}**). Je, ungependa ratiba ya safari ipi? Tupigie **0752632206**!`;
   }
 
   // French
@@ -84,26 +84,34 @@ function getLocalSafariResponse(userText: string): string {
     lower.includes('voyage') ||
     (lower.includes('safari') && (lower.includes('francais') || lower.includes('français')))
   ) {
-    return `Bonjour et bienvenue chez SafariQuest Tours & Travel ! 🌍\n\nVoici nos forfaits incontournables :\n- **Nairobi Parc & Girafes (2 Jours) :** 30 000 KES (~230 USD)\n- **Mombasa & Malindi Plage (4 Jours) :** 50 000 KES (~385 USD)\n- **Maasai Mara Big Five Safari (3 Jours) :** 45 000 KES (~345 USD)\n- **Dubaï Cité & Désert (5 Jours) :** 1 250 USD\n- **Tokyo & Mont Fuji (6 Jours) :** 1 800 USD\n- **Miami & Everglades (6 Jours) :** 1 500 USD\n\n**Réservation :** Acompte de 30% par M-Pesa **Till 6608497** (SafariQuest Tours & Travel Ltd). Assistance 24/7 sur WhatsApp au **+254 752 632 206** !`;
+    return `Bonjour et bienvenue chez SafariQuest Tours & Travel ! 🌍\n\nVoici nos forfaits incontournables :\n- **Nairobi Parc & Girafes (2 Jours) :** 30 000 KES (~230 USD)\n- **Mombasa & Malindi Plage (4 Jours) :** 50 000 KES (~385 USD)\n- **Maasai Mara Big Five Safari (3 Jours) :** 45 000 KES (~345 USD)\n- **Dubaï Cité & Désert (5 Jours) :** 1 450 USD\n- **Tokyo & Mont Fuji (6 Jours) :** 1 800 USD\n- **Miami & Everglades (6 Jours) :** 1 500 USD\n\n**Réservation :** Acompte de 30% par M-Pesa **Paybill ${OFFICIAL_PAYBILL_NUMBER}**, Compte **${OFFICIAL_ACCOUNT_NUMBER}** (SafariQuest Tours & Travel Ltd). Assistance 24/7 sur WhatsApp au **+254 752 632 206** !`;
   }
 
   // Migration questions
   if (lower.includes('migration') || lower.includes('wildebeest') || lower.includes('best time')) {
-    return `The world-famous **Great Wildebeest Migration** in Maasai Mara peaks between **July and October**, when over 1.5 million wildebeest and zebras cross the crocodile-infested Mara River.\n\nHowever, Maasai Mara offers extraordinary Big Five game viewing **year-round**! Our 3-Day Maasai Mara Safari is priced at **45,000 KES** with 4x4 pop-up roof Land Cruisers and luxury tented lodge stays.\n\nSecure your travel dates with a 30% deposit via Till **6608497**!`;
+    return `The world-famous **Great Wildebeest Migration** in Maasai Mara peaks between **July and October**, when over 1.5 million wildebeest and zebras cross the crocodile-infested Mara River.\n\nHowever, Maasai Mara offers extraordinary Big Five game viewing **year-round**! Our 3-Day Maasai Mara Safari is priced at **45,000 KES** with 4x4 pop-up roof Land Cruisers and luxury tented lodge stays.\n\nSecure your travel dates with a 30% deposit via **Paybill ${OFFICIAL_PAYBILL_NUMBER}** (Account **${OFFICIAL_ACCOUNT_NUMBER}**)!`;
   }
 
-  // Till & M-Pesa
-  if (lower.includes('till') || lower.includes('pay') || lower.includes('deposit') || lower.includes('mpesa')) {
-    return `Booking with Lipa Na M-Pesa is instant and 100% secure:\n1. On your phone, go to **M-Pesa** -> **Lipa Na M-Pesa**.\n2. Select **Buy Goods and Services**.\n3. Enter Till Number: **6608497** (*SafariQuest Tours & Travel Ltd*).\n4. Enter 30% deposit or full tour amount.\n5. Enter your M-Pesa PIN and confirm.\n\nEnter your transaction code in the verification tool on our website or text WhatsApp **0752632206** to receive your booking voucher!`;
+  // Paybill & M-Pesa
+  if (lower.includes('paybill') || lower.includes('account') || lower.includes('pay') || lower.includes('deposit') || lower.includes('mpesa')) {
+    return `Booking with Lipa Na M-Pesa is instant and 100% secure:\n1. On your phone, go to **M-Pesa** -> **Lipa Na M-Pesa**.\n2. Select **Pay Bill**.\n3. Enter Business Number: **${OFFICIAL_PAYBILL_NUMBER}**.\n4. Enter Account Number: **${OFFICIAL_ACCOUNT_NUMBER}** (*SafariQuest Tours & Travel Ltd*).\n5. Enter 30% deposit or full tour amount.\n6. Enter your M-Pesa PIN and confirm.\n\nEnter your transaction code in the verification tool on our website or text WhatsApp **0752632206** to receive your booking voucher!`;
   }
 
   // Dubai / Tokyo / Miami
   if (lower.includes('dubai') || lower.includes('tokyo') || lower.includes('miami')) {
-    return `Here are our premier international packages:\n- **Dubai (5 Days / 4 Nights):** 1,250 USD (approx. 162,500 KES) – Burj Khalifa 124th floor, VIP 4x4 red dune desert safari with BBQ show, Dubai Marina luxury yacht cruise.\n- **Tokyo & Mount Fuji (6 Days / 5 Nights):** 1,800 USD (approx. 234,000 KES) – Senso-ji Temple, TeamLab digital art, Shinkansen bullet train to Mount Fuji, Shibuya Sky.\n- **Miami & Everglades (6 Days / 5 Nights):** 1,500 USD (approx. 195,000 KES) – South Beach Ocean Drive, alligator airboat safari, Biscayne Bay cruise, Little Havana.\n\nAll packages include 4-star hotels, guided tours, and airport transfers. Inquire on WhatsApp **0752632206**!`;
+    return `Here are our premier international packages:\n- **Dubai (5 Days / 4 Nights):** 1,450 USD (approx. 188,500 KES) – Burj Khalifa 124th floor, VIP 4x4 red dune desert safari with BBQ show, Dubai Marina luxury yacht cruise.\n- **Tokyo & Mount Fuji (6 Days / 5 Nights):** 1,800 USD (approx. 234,000 KES) – Senso-ji Temple, TeamLab digital art, Shinkansen bullet train to Mount Fuji, Shibuya Sky.\n- **Miami & Everglades (6 Days / 5 Nights):** 1,500 USD (approx. 195,000 KES) – South Beach Ocean Drive, alligator airboat safari, Biscayne Bay cruise, Little Havana.\n\nAll packages include 4-star hotels, guided tours, and airport transfers. Inquire on WhatsApp **0752632206**!`;
   }
 
   // Default response
-  return `Welcome to SafariQuest Tours & Travel! 🦁\n\nHow can I help you today?\n- **Tour Packages:** Nairobi (30,000 KES), Mombasa & Malindi (50,000 KES), Maasai Mara (45,000 KES), Dubai (1,250 USD), Tokyo (1,800 USD), Miami (1,500 USD).\n- **Day-by-Day Itineraries:** Open any tour or ask me here for full morning/afternoon/evening schedules.\n- **Payment:** Lipa Na M-Pesa **Till 6608497** (30% deposit to confirm).\n- **Direct Support:** WhatsApp / Call **0752632206**.\n\nFeel free to write to me in English, Kiswahili, Français, or any language you prefer!`;
+  return `Welcome to SafariQuest Tours & Travel! 🦁 I'm **Safari Quest Agent Daniel Macharia**.
+
+How can I help you today?
+- **Tour Packages:** Nairobi (30,000 KES), Mombasa & Malindi (50,000 KES), Maasai Mara (45,000 KES), Dubai (1,450 USD), Tokyo (1,800 USD), Miami (1,500 USD).
+- **Day-by-Day Itineraries:** Open any tour or ask me here for full morning/afternoon/evening schedules.
+- **Payment:** Lipa Na M-Pesa **Paybill ${OFFICIAL_PAYBILL_NUMBER}** · Account **${OFFICIAL_ACCOUNT_NUMBER}** (30% deposit to confirm).
+- **Direct Support:** WhatsApp / Call **0752632206**.
+
+Feel free to write to me in English, Kiswahili, Français, or any language you prefer!`;
 }
 
 interface AiChatAgentProps {
@@ -316,7 +324,7 @@ export const AiChatAgent: React.FC<AiChatAgentProps> = ({
             type="button"
             onClick={() => setIsOpen(true)}
             className="group relative flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-emerald-700 to-teal-800 hover:from-emerald-600 hover:to-teal-700 text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-0.5 border border-emerald-500/40"
-            aria-label="Open Multilingual Safari AI Guide"
+            aria-label="Open Safari Quest Agent Daniel Macharia Travel Guide"
           >
             {/* Live Indicator Pulse */}
             <span className="relative flex h-3 w-3">
@@ -328,16 +336,16 @@ export const AiChatAgent: React.FC<AiChatAgentProps> = ({
             
             <div className="flex flex-col text-left">
               <span className="text-xs font-black tracking-wide flex items-center gap-1">
-                <span>Safari AI Concierge</span>
+                <span>Safari Quest Agent</span>
               </span>
               <span className="text-[10px] text-emerald-200 font-medium">
-                Multilingual Travel Guide
+                Daniel Macharia · Tour Guide
               </span>
             </div>
 
             {/* Micro Badge */}
             <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-950/60 text-emerald-300 font-semibold border border-emerald-400/20">
-              Till 6608497
+              Paybill {OFFICIAL_PAYBILL_NUMBER}
             </span>
           </button>
         </div>
@@ -356,11 +364,11 @@ export const AiChatAgent: React.FC<AiChatAgentProps> = ({
                 <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full" />
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <h3 className="text-sm font-extrabold text-white">SafariQuest AI</h3>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <h3 className="text-sm font-extrabold text-white">Daniel Macharia</h3>
                   <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-semibold border border-emerald-400/30 flex items-center gap-1">
                     <Zap className="w-2.5 h-2.5 text-amber-300 fill-amber-300" />
-                    <span>Fast Response</span>
+                    <span>Safari Quest Agent</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-1 text-[11px] text-emerald-200">
@@ -397,7 +405,7 @@ export const AiChatAgent: React.FC<AiChatAgentProps> = ({
           <div className="bg-emerald-50 dark:bg-emerald-950/40 px-4 py-2 border-b border-emerald-100 dark:border-emerald-900/60 flex items-center justify-between text-[11px] text-emerald-900 dark:text-emerald-200 shrink-0">
             <div className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>Ask in any language about tours & Till 6608497</span>
+              <span>Ask in any language about tours & Paybill {OFFICIAL_PAYBILL_NUMBER}</span>
             </div>
             {onOpenBooking && (
               <button
@@ -524,8 +532,8 @@ export const AiChatAgent: React.FC<AiChatAgentProps> = ({
               </button>
             </form>
             <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 px-1">
-              <span>M-Pesa Till: <strong className="text-emerald-700 dark:text-emerald-400">{OFFICIAL_TILL_NUMBER}</strong></span>
-              <span>Direct WhatsApp: <strong>{OFFICIAL_SUPPORT_PHONE}</strong></span>
+              <span>Paybill: <strong className="text-emerald-700 dark:text-emerald-400">{OFFICIAL_PAYBILL_NUMBER}</strong> · Acc: <strong className="text-emerald-700 dark:text-emerald-400">{OFFICIAL_ACCOUNT_NUMBER}</strong></span>
+              <span>WhatsApp: <strong>{OFFICIAL_SUPPORT_PHONE}</strong></span>
             </div>
           </div>
         </div>

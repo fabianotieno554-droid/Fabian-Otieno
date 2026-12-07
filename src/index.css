@@ -43,13 +43,90 @@
 }
 
 @media print {
-  body {
-    background-color: #ffffff !important;
-    color: #000000 !important;
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
   }
-  /* Ensure receipt card is pristine when printing */
-  .printable-voucher {
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* When ReceiptModal is open, hide all background page chrome so only the voucher prints */
+  body.voucher-print-open #app-shell-root > *:not(.receipt-modal-overlay) {
+    display: none !important;
+  }
+
+  .receipt-modal-overlay {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
     padding: 0 !important;
-    border: none !important;
+    margin: 0 !important;
+  }
+
+  .printable-voucher-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    border: 1.5px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .printable-voucher-card * {
+    border-color: #cbd5e1 !important;
+  }
+
+  .printable-voucher-header {
+    background: #ecfdf5 !important;
+    color: #064e3b !important;
+    border-bottom: 1.5px solid #059669 !important;
+    padding: 16px 20px !important;
+  }
+
+  .printable-voucher-header h3,
+  .printable-voucher-header span {
+    color: #064e3b !important;
+  }
+
+  .printable-voucher {
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  html.dark .printable-voucher [class*="dark:bg-slate-"] {
+    background-color: #f8fafc !important;
+  }
+
+  html.dark .printable-voucher [class*="dark:bg-emerald-"] {
+    background-color: #ecfdf5 !important;
+  }
+
+  html.dark .printable-voucher [class*="dark:text-white"],
+  html.dark .printable-voucher [class*="dark:text-slate-200"],
+  html.dark .printable-voucher [class*="dark:text-slate-300"] {
+    color: #0f172a !important;
+  }
+
+  html.dark .printable-voucher [class*="dark:text-slate-400"] {
+    color: #475569 !important;
+  }
+
+  html.dark .printable-voucher [class*="dark:text-emerald-"] {
+    color: #065f46 !important;
   }
 }

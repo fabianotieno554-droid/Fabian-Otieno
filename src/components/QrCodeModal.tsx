@@ -15,7 +15,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  OFFICIAL_TILL_NUMBER,
+  OFFICIAL_PAYBILL_NUMBER,
+  OFFICIAL_ACCOUNT_NUMBER,
   OFFICIAL_BUSINESS_NAME,
   OFFICIAL_SUPPORT_PHONE,
   OFFICIAL_FACEBOOK_URL,
@@ -66,14 +67,14 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
     switch (activeTab) {
       case 'mpesa':
         return {
-          payload: `LIPA NA M-PESA BUY GOODS\nTill Number: ${OFFICIAL_TILL_NUMBER}\nMerchant: ${OFFICIAL_BUSINESS_NAME}\nSupport: ${OFFICIAL_SUPPORT_PHONE}`,
+          payload: `LIPA NA M-PESA PAYBILL\nPaybill Number: ${OFFICIAL_PAYBILL_NUMBER}\nAccount Number: ${OFFICIAL_ACCOUNT_NUMBER}\nMerchant: ${OFFICIAL_BUSINESS_NAME}\nSupport: ${OFFICIAL_SUPPORT_PHONE}`,
           title: t.qrCode.mpesaTitle,
           subtitle: t.qrCode.mpesaDesc,
           accentColor: '#059669', // emerald
-          copyText: OFFICIAL_TILL_NUMBER,
+          copyText: `Paybill: ${OFFICIAL_PAYBILL_NUMBER} | Account: ${OFFICIAL_ACCOUNT_NUMBER}`,
           linkUrl: null,
-          fileName: `SafariQuest_Mpesa_Till_${OFFICIAL_TILL_NUMBER}_QR.png`,
-          badge: 'Safaricom Buy Goods Verified',
+          fileName: `SafariQuest_Mpesa_Paybill_${OFFICIAL_PAYBILL_NUMBER}_QR.png`,
+          badge: 'Safaricom Paybill Verified',
         };
       case 'whatsapp':
         return {
@@ -277,15 +278,25 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
               {currentInfo.subtitle}
             </p>
 
-            {activeTab === 'mpesa' && (
-              <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">
-                    Merchant Till Number
-                  </span>
-                  <span className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">
-                    {OFFICIAL_TILL_NUMBER}
-                  </span>
+            {activeTab === 'mpesa' ? (
+              <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                      Paybill Number
+                    </span>
+                    <span className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">
+                      {OFFICIAL_PAYBILL_NUMBER}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                      Account Number
+                    </span>
+                    <span className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">
+                      {OFFICIAL_ACCOUNT_NUMBER}
+                    </span>
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -301,6 +312,29 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
                     <>
                       <Copy className="w-3.5 h-3.5" />
                       <span>{t.qrCode.copyDetails}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : (
+              <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                <span className="text-xs font-mono text-slate-600 dark:text-slate-300 truncate">
+                  {currentInfo.copyText}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>{t.qrCode.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
                     </>
                   )}
                 </button>
@@ -324,7 +358,11 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
                 href={currentInfo.linkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs shadow-xs transition-colors cursor-pointer ${
+                  activeTab === 'facebook'
+                    ? 'bg-[#1877F2] hover:bg-[#166fe5]'
+                    : 'bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500'
+                }`}
               >
                 <span>{t.qrCode.openLink}</span>
                 <ExternalLink className="w-3.5 h-3.5" />

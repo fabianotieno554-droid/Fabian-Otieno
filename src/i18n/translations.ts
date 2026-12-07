@@ -4,6 +4,7 @@ export interface Translations {
   nav: {
     destinations: string;
     packages: string;
+    journals: string;
     tillPayment: string;
     facebook: string;
     faqs: string;
@@ -41,6 +42,9 @@ export interface Translations {
     katoBadge: string;
     mpesaBadge: string;
     guaranteedBadge: string;
+    recentSearches: string;
+    clearRecent: string;
+    removeSearch: string;
   };
   destinations: {
     kicker: string;
@@ -69,6 +73,14 @@ export interface Translations {
     inclusionsTitle: string;
     daysTour: string;
     reviews: string;
+    share: string;
+    linkCopied: string;
+    rateTour: string;
+    youRated: string;
+    ratingSaved: string;
+    maleRate: string;
+    femaleRate: string;
+    nightsLabel: string;
   };
   videos: {
     kicker: string;
@@ -250,6 +262,7 @@ export interface Translations {
     amountPaid: string;
     remainingBalance: string;
     printPdf: string;
+    printVoucher: string;
     whatsAppSupport: string;
     chatWhatsapp: string;
     galleryTab: string;
@@ -267,6 +280,43 @@ export interface Translations {
     capturedBy: string;
     photosCount: string;
   };
+  wishlist: {
+    tabLabel: string;
+    navTitle: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    savedCountSingular: string;
+    savedCountPlural: string;
+    addToWishlist: string;
+    removeFromWishlist: string;
+    savedFeedback: string;
+    removedFeedback: string;
+    viewWishlist: string;
+    clearAll: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    browsePackages: string;
+    showAllPackages: string;
+    viewItinerary: string;
+    reserveNow: string;
+    offlineReadyNote: string;
+  };
+  journals: {
+    kicker: string;
+    curatedDispatches: string;
+    title: string;
+    subtitle: string;
+    allStories: string;
+    savedStories: string;
+    featuredLabel: string;
+    minRead: string;
+    readStory: string;
+    bookmark: string;
+    bookmarked: string;
+    tripHighlights: string;
+    inspiredNote: string;
+    bookThisTrip: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Language, Translations> = {
@@ -274,7 +324,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     nav: {
       destinations: 'Destinations',
       packages: 'Tour Packages',
-      tillPayment: 'Till & Payment',
+      journals: 'Travel Journals',
+      tillPayment: 'Paybill 714777',
       facebook: 'Facebook',
       faqs: 'FAQs',
       bookTour: 'Book Tour',
@@ -288,16 +339,16 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     hero: {
       kicker: 'East Africa & Global Escapes',
-      officialTill: 'Official Till',
+      officialTill: 'Official Paybill',
       title: 'Handcrafted City Tours, Wild Safaris & Coastal Escapes',
       subtitle:
-        'Experience Nairobi’s urban wildlife, Diani’s crystal beaches, Table Mountain sunrises, and Zanzibar’s spice islands. Secure your reservation instantly via Safaricom M-Pesa.',
+        'Experience Nairobi’s urban wildlife, Diani’s crystal beaches, Table Mountain sunrises, and Zanzibar’s spice islands. Secure your reservation instantly via Safaricom M-Pesa Paybill 714777 (Account 0141784700).',
       exploreBtn: 'Explore City Destinations',
-      tillLabel: 'M-Pesa Till',
+      tillLabel: 'Paybill',
       copied: 'Copied!',
-      copyTill: 'Copy Till',
+      copyTill: 'Copy Paybill',
       selectCity: 'Select City',
-      allDestinations: 'All Destinations (7 Cities)',
+      allDestinations: 'All Destinations (9 Destinations)',
       travelSeason: 'Travel Season',
       upcomingSeason: 'Upcoming Weekend / Flexible',
       currentSeason: 'This Month (Current Season)',
@@ -310,8 +361,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       largeGroup: '6+ Travelers (Custom Safari Van)',
       findAdventures: 'Find Adventures',
       katoBadge: 'KATO Certified Member Operator #482',
-      mpesaBadge: 'Lipa Na M-Pesa Authorized Merchant',
+      mpesaBadge: 'Lipa Na M-Pesa Paybill 714777',
       guaranteedBadge: '100% Guaranteed Departures',
+      recentSearches: 'Recent Searches',
+      clearRecent: 'Clear',
+      removeSearch: 'Remove recent search',
     },
     destinations: {
       kicker: 'Signature City Destinations',
@@ -330,7 +384,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       inclusive: 'All-Inclusive Guidance',
       title: 'Popular Tour Packages & Guided Escapes',
       subtitle:
-        'Transparent pricing with park tickets, certified safari guides, and luxury transport. Pay 30% deposit via Till 6608497 to lock in your dates.',
+        'Transparent pricing with park tickets, certified safari guides, and luxury transport. Pay 30% deposit via Paybill 714777 (Account 0141784700) to lock in your dates.',
       all: 'All',
       cityHighlights: 'City Highlights',
       beachIsland: 'Beach & Island',
@@ -342,6 +396,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       inclusionsTitle: 'Package Inclusions:',
       daysTour: 'Days Tour',
       reviews: 'reviews',
+      share: 'Share',
+      linkCopied: 'Link Copied!',
+      rateTour: 'Tap a star to rate',
+      youRated: 'Your rating',
+      ratingSaved: 'Thanks for rating!',
+      maleRate: 'Male',
+      femaleRate: 'Female',
+      nightsLabel: 'Nights',
     },
     videos: {
       kicker: 'Visual Journeys & Short Reels',
@@ -388,14 +450,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Quick Mobile Access',
       title: 'Scan QR Codes for Instant Payment & Support',
       subtitle:
-        'Point your smartphone camera to pay via M-Pesa Till 6608497, connect directly on WhatsApp, or follow our official Facebook page.',
+        'Point your smartphone camera to pay via M-Pesa Paybill 714777 (Account 0141784700), connect directly on WhatsApp, or follow our official Facebook page.',
       scanPrompt: 'Point your camera or M-Pesa App to scan',
-      tabMpesa: 'M-Pesa Till 6608497',
+      tabMpesa: 'Paybill 714777',
       tabWhatsapp: 'WhatsApp Concierge',
       tabFacebook: 'Facebook Community',
       tabWebsite: 'Mobile Web App',
       mpesaTitle: 'Scan to Pay via Safaricom M-Pesa',
-      mpesaDesc: 'Instant Safaricom Buy Goods Merchant: SafariQuest Tours & Travel Ltd · Till: 6608497',
+      mpesaDesc: 'Safaricom Paybill: 714777 · Account Number: 0141784700 · SafariQuest Tours & Travel Ltd',
       whatsappTitle: 'Scan to Chat on WhatsApp',
       whatsappDesc: 'Direct 24/7 safari concierge & booking inquiries at 0752632206',
       facebookTitle: 'Scan for Official Facebook Page',
@@ -410,22 +472,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     tillSection: {
       kicker: 'Instant & Automated Booking',
-      verifiedBadge: 'Safaricom Buy Goods Verified',
-      title: 'Official Till Number: 6608497',
+      verifiedBadge: 'Safaricom Paybill Verified',
+      title: 'Official Paybill: 714777',
       subtitle:
-        'Pay safely and reserve your city tour or safari directly to our Safaricom Buy Goods account: SafariQuest Tours & Travel Ltd.',
-      buyGoodsLabel: 'Lipa Na M-Pesa · Buy Goods',
-      merchantTill: 'Merchant Till Number',
+        'Pay safely and reserve your city tour or safari via Lipa Na M-Pesa Paybill 714777 and Account Number 0141784700 (SafariQuest Tours & Travel Ltd).',
+      buyGoodsLabel: 'Lipa Na M-Pesa · Paybill',
+      merchantTill: 'Business Paybill Number',
       zeroFees: 'Zero Transaction Fees',
-      copyTill: 'Copy Till',
+      copyTill: 'Copy Paybill',
       copied: 'Copied!',
-      merchantNameTitle: 'Direct Merchant Name',
+      merchantNameTitle: 'Account Number & Recipient',
       merchantNameDesc:
-        'Always verify recipient shows SafariQuest Tours & Travel Ltd when prompted for PIN.',
-      howToPayTitle: 'How to Pay via Till:',
+        'Use Account Number 0141784700 and confirm recipient displays SafariQuest Tours & Travel Ltd when prompted for PIN.',
+      howToPayTitle: 'How to Pay via Paybill:',
       step1: 'Open M-Pesa on your Safaricom SIM Toolkit or M-Pesa App',
-      step2: 'Select Lipa Na M-Pesa → Buy Goods and Services',
-      step3: 'Enter Till Number: 6608497',
+      step2: 'Select Lipa Na M-Pesa → Paybill',
+      step3: 'Enter Business No.: 714777 and Account No.: 0141784700',
       step4: 'Enter Amount (30% deposit or full amount) and your secret M-Pesa PIN',
       inquiries: 'Direct inquiries:',
       calculatorTitle: 'Instant Payment Calculator & Verification',
@@ -440,11 +502,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       fullOptionTitle: '100% Full Payment',
       fullOptionDesc: 'Complete package paid in full',
       travelerName: 'Lead Traveler Name',
-      amountToSend: 'Amount to Send to Till 6608497',
+      amountToSend: 'Amount to Send to Paybill 714777',
       equivalent: 'Equivalent to',
       requestStk: 'Request M-Pesa STK',
       sendingStk: 'Sending STK Push...',
-      stkDispatched: 'M-Pesa STK push prompt dispatched to phone. Received via Till 6608497.',
+      stkDispatched: 'M-Pesa STK push prompt dispatched to phone. Paybill 714777 · Acc 0141784700.',
       alreadyPaid: 'Already Paid? Enter M-Pesa Transaction Code',
       verifyButton: 'Verify & Voucher',
       verifyHelp:
@@ -464,7 +526,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       sendMessage: 'Send Message',
       share: 'Share',
       officialNotice: 'Official Facebook Page:',
-      noticeDesc: 'Always confirm bookings with our verified Till: 6608497 or direct line 0752632206.',
+      noticeDesc: 'Always confirm bookings with Paybill 714777 (Account 0141784700) or direct line 0752632206.',
       latestPosts: 'Latest Facebook Posts & Traveler Stories',
       viewAll: 'View All on Facebook',
       likes: 'likes',
@@ -483,14 +545,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       katoTitle: 'Licensed KATO Operator',
       katoDesc:
         'Fully bonded and licensed member of the Kenya Association of Tour Operators (#482). Every trip operates under strict ethical tourism and safety standards.',
-      tillTitle: 'Instant Till 6608497 Security',
+      tillTitle: 'Instant Paybill 714777 Security',
       tillDesc:
-        'Zero middlemen. Direct billing to registered Safaricom business account with instantaneous SMS payment verification and digital vouchers.',
+        'Zero middlemen. Direct billing to Paybill 714777 (Account 0141784700) with instantaneous SMS payment verification and digital vouchers.',
       jeepTitle: 'Customized 4x4 Land Cruisers',
       jeepDesc:
         'Every safari is conducted in custom pop-up roof 4WD safari jeeps equipped with binoculars, charging ports, first-aid kits, and fridge coolers.',
       lovedBy: 'Loved by 1,840+ Travelers Worldwide',
-      feedbackSubtitle: 'Real feedback from guests who booked through our Till.',
+      feedbackSubtitle: 'Real feedback from guests who booked via our M-Pesa Paybill.',
       faqKicker: 'Clear Answers',
       faqTitle: 'Frequently Asked Questions',
     },
@@ -534,6 +596,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       amountPaid: 'Amount Paid / Payable',
       remainingBalance: 'Remaining Balance at Departure',
       printPdf: 'Print / Save PDF',
+      printVoucher: 'Print Voucher',
       whatsAppSupport: 'WhatsApp Support',
       chatWhatsapp: 'Chat on WhatsApp · 0752632206',
       galleryTab: 'Photo Gallery',
@@ -548,17 +611,57 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       filterTravelers: 'Guest Moments',
       sharePhotosTitle: 'Traveled with SafariQuest? Share Your Best Captures!',
       sharePhotosDesc:
-        'Tag @SafariQuestToursKe on Facebook or send your top photos with Till receipt #6608497 to be featured in our official gallery.',
+        'Tag @SafariQuestToursKe on Facebook or send your top photos with Paybill 714777 receipt to be featured in our official gallery.',
       shareOnWhatsApp: 'Send Photo via WhatsApp',
       capturedBy: 'Captured by',
       photosCount: 'Photos',
+    },
+    wishlist: {
+      tabLabel: 'Saved Wishlist',
+      navTitle: 'Saved Safari Wishlist',
+      modalTitle: 'My Safari Wishlist',
+      modalSubtitle: 'Your favorite tour packages saved locally on this device.',
+      savedCountSingular: 'saved tour',
+      savedCountPlural: 'saved tours',
+      addToWishlist: 'Save to wishlist',
+      removeFromWishlist: 'Remove from wishlist',
+      savedFeedback: 'Saved to your wishlist',
+      removedFeedback: 'Removed from your wishlist',
+      viewWishlist: 'Open Wishlist',
+      clearAll: 'Clear all',
+      emptyTitle: 'Your wishlist is empty',
+      emptyDesc:
+        'Tap the heart icon on any tour package card to save your favorite safaris, coastal escapes, and city tours for later.',
+      browsePackages: 'Browse Tour Packages',
+      showAllPackages: 'Show All Packages',
+      viewItinerary: 'View Itinerary',
+      reserveNow: 'Reserve With M-Pesa',
+      offlineReadyNote: 'Stored in your browser so your shortlist stays ready anytime.',
+    },
+    journals: {
+      kicker: 'Traveler Dispatches',
+      curatedDispatches: 'Verified Field Notes',
+      title: 'Travel Journals & Past Explorer Stories',
+      subtitle:
+        'First-hand essays, safari diaries, and coastal reflections shared by guests who explored Africa and beyond with SafariQuest.',
+      allStories: 'All Stories',
+      savedStories: 'Saved',
+      featuredLabel: 'Featured Journal',
+      minRead: 'min read',
+      readStory: 'Read Full Story',
+      bookmark: 'Save Story',
+      bookmarked: 'Saved',
+      tripHighlights: 'Highlights From This Journey',
+      inspiredNote: 'Inspired by this dispatch? Reserve the exact itinerary with Paybill 714777.',
+      bookThisTrip: 'Book This Itinerary',
     },
   },
   sw: {
     nav: {
       destinations: 'Vivutio & Miji',
       packages: 'Vifurushi vya Ziara',
-      tillPayment: 'Lipa Na Till 6608497',
+      journals: 'Shajara za Safari',
+      tillPayment: 'Paybill 714777',
       facebook: 'Facebook',
       faqs: 'Maswali ya Mara kwa Mara',
       bookTour: 'Weka Nafasi',
@@ -572,16 +675,16 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     hero: {
       kicker: 'Safari za Afrika Mashariki na Duniani',
-      officialTill: 'Till Rasmi',
+      officialTill: 'Paybill Rasmi',
       title: 'Ziara za Miji, Safari za Wanyamapori na Fukwe za Bahari',
       subtitle:
-        'Furahia wanyamapori jijini Nairobi, fukwe maridadi za Diani na Malindi, Mnara wa Table Mountain, na viungo vya Zanzibar. Lipa na thibitisha papo hapo kupitia Safaricom M-Pesa Till 6608497.',
+        'Furahia wanyamapori jijini Nairobi, fukwe maridadi za Diani na Malindi, Mnara wa Table Mountain, na viungo vya Zanzibar. Lipa na thibitisha papo hapo kupitia Safaricom M-Pesa Paybill 714777 (Akaunti 0141784700).',
       exploreBtn: 'Tazama Vivutio vya Miji',
-      tillLabel: 'M-Pesa Till',
+      tillLabel: 'Paybill',
       copied: 'Imenakiliwa!',
-      copyTill: 'Nakili Till',
+      copyTill: 'Nakili Paybill',
       selectCity: 'Chagua Mji',
-      allDestinations: 'Miji Yote (Miji 7)',
+      allDestinations: 'Miji Yote (Vivutio 9)',
       travelSeason: 'Msimu wa Kusafiri',
       upcomingSeason: 'Mwisho wa Wiki / Wakati Wowote',
       currentSeason: 'Mwezi Huu (Msimu Huu)',
@@ -594,8 +697,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       largeGroup: 'Wasafiri 6+ (Gari Maalum ya Safari)',
       findAdventures: 'Tafuta Safari',
       katoBadge: 'Mwanachama Aliyeidhinishwa wa KATO #482',
-      mpesaBadge: 'Mfanyabiashara Rasmi wa Lipa Na M-Pesa',
+      mpesaBadge: 'Lipa Na M-Pesa Paybill 714777',
       guaranteedBadge: 'Safari Zilizohakikishwa 100%',
+      recentSearches: 'Utafutaji wa Hivi Karibuni',
+      clearRecent: 'Futa',
+      removeSearch: 'Ondoa utafutaji wa hivi karibuni',
     },
     destinations: {
       kicker: 'Vivutio Maarufu vya Miji',
@@ -614,7 +720,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       inclusive: 'Huduma Kamili Bila Malipo ya Ziada',
       title: 'Vifurushi Maarufu vya Safari na Ziara Zenye Mwelekezi',
       subtitle:
-        'Gharama wazi zikiwemo tiketi za mbuga, waelekezi wenye leseni, na magari ya kisasa. Lipa amana ya 30% kupitia Till 6608497 kufunga nafasi yako.',
+        'Gharama wazi zikiwemo tiketi za mbuga, waelekezi wenye leseni, na magari ya kisasa. Lipa amana ya 30% kupitia Paybill 714777 (Akaunti 0141784700) kufunga nafasi yako.',
       all: 'Zote',
       cityHighlights: 'Vivutio vya Jiji',
       beachIsland: 'Fukwe & Visiwani',
@@ -626,6 +732,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       inclusionsTitle: 'Vilivyojumuishwa kwenye Kifurushi:',
       daysTour: 'Siku za Ziara',
       reviews: 'maoni',
+      share: 'Shiriki',
+      linkCopied: 'Kiungo kimenakiliwa!',
+      rateTour: 'Gusa nyota kukadiria',
+      youRated: 'Ukadiriaji wako',
+      ratingSaved: 'Asante kwa kukadiria!',
+      maleRate: 'Mwanaume',
+      femaleRate: 'Mwanamke',
+      nightsLabel: 'Usiku',
     },
     videos: {
       kicker: 'Safari za Picha na Video Fupi',
@@ -672,14 +786,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Upatikanaji wa Haraka wa Simu',
       title: 'Changanua Msimbo wa QR kwa Malipo na Usaidizi',
       subtitle:
-        'Elekeza kamera ya simu yako kulipa kupitia M-Pesa Till 6608497, kuwasiliana WhatsApp, au kufuata ukurasa wetu wa Facebook.',
+        'Elekeza kamera ya simu yako kulipa kupitia M-Pesa Paybill 714777 (Akaunti 0141784700), kuwasiliana WhatsApp, au kufuata ukurasa wetu wa Facebook.',
       scanPrompt: 'Elekeza kamera au M-Pesa App kuchanganua',
-      tabMpesa: 'M-Pesa Till 6608497',
+      tabMpesa: 'Paybill 714777',
       tabWhatsapp: 'Huduma ya WhatsApp',
       tabFacebook: 'Ukurasa wa Facebook',
       tabWebsite: 'Tovuti ya Simu',
       mpesaTitle: 'Changanua Kulipa kupitia M-Pesa',
-      mpesaDesc: 'Mfanyabiashara wa Safaricom Buy Goods: SafariQuest Tours & Travel Ltd · Till: 6608497',
+      mpesaDesc: 'Safaricom Paybill: 714777 · Akaunti: 0141784700 · SafariQuest Tours & Travel Ltd',
       whatsappTitle: 'Changanua Kuongea Nasi WhatsApp',
       whatsappDesc: 'Mawasiliano ya moja kwa moja masaa 24/7 kwa simu 0752632206',
       facebookTitle: 'Changanua Ukurasa wa Facebook',
@@ -694,22 +808,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     tillSection: {
       kicker: 'Uhifadhi wa Papo Hapo na wa Kuaminika',
-      verifiedBadge: 'Imethibitishwa na Safaricom Buy Goods',
-      title: 'Nambari Rasmi ya Till: 6608497',
+      verifiedBadge: 'Imethibitishwa na Safaricom Paybill',
+      title: 'Nambari Rasmi ya Paybill: 714777',
       subtitle:
-        'Lipa kwa usalama na uweke nafasi ya safari yako moja kwa moja kwenye akaunti ya Safaricom Buy Goods: SafariQuest Tours & Travel Ltd.',
-      buyGoodsLabel: 'Lipa Na M-Pesa · Nunua Bidhaa (Buy Goods)',
-      merchantTill: 'Nambari ya Till ya Biashara',
+        'Lipa kwa usalama na uweke nafasi ya safari yako kupitia Lipa Na M-Pesa Paybill 714777 na Akaunti 0141784700 (SafariQuest Tours & Travel Ltd).',
+      buyGoodsLabel: 'Lipa Na M-Pesa · Paybill',
+      merchantTill: 'Nambari ya Paybill ya Biashara',
       zeroFees: 'Hakuna Makato ya Ziada ya Muamala',
-      copyTill: 'Nakili Till',
+      copyTill: 'Nakili Paybill',
       copied: 'Imenakiliwa!',
-      merchantNameTitle: 'Jina Rasmi la Mfanyabiashara',
+      merchantNameTitle: 'Nambari ya Akaunti na Mpokeaji',
       merchantNameDesc:
-        'Hakikisha jina linalotokea kabla ya kuweka PIN ni SafariQuest Tours & Travel Ltd.',
-      howToPayTitle: 'Jinsi ya Kulipa kupitia Till:',
+        'Weka Akaunti 0141784700 na uhakikishe jina linalotokea ni SafariQuest Tours & Travel Ltd.',
+      howToPayTitle: 'Jinsi ya Kulipa kupitia Paybill:',
       step1: 'Fungua M-Pesa kwenye SIM Toolkit au M-Pesa App',
-      step2: 'Chagua Lipa Na M-Pesa → Nunua Bidhaa na Huduma (Buy Goods)',
-      step3: 'Weka Namba ya Till: 6608497',
+      step2: 'Chagua Lipa Na M-Pesa → Paybill',
+      step3: 'Weka Business No.: 714777 na Account No.: 0141784700',
       step4: 'Weka Kiasi (Amana ya 30% au malipo yote) na PIN yako ya siri',
       inquiries: 'Mawasiliano ya moja kwa moja:',
       calculatorTitle: 'Kikokotoo cha Malipo na Uthibitishaji wa Papo Hapo',
@@ -724,11 +838,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       fullOptionTitle: '100% Malipo Yote Kamili',
       fullOptionDesc: 'Kifurushi kote kimelipwa kikamilifu',
       travelerName: 'Jina la Msafiri Kiongozi',
-      amountToSend: 'Kiasi cha Kutuma kwa Till 6608497',
+      amountToSend: 'Kiasi cha Kutuma kwa Paybill 714777',
       equivalent: 'Sawa na',
       requestStk: 'Omba STK Push ya M-Pesa',
       sendingStk: 'Inatuma ombi kwa simu...',
-      stkDispatched: 'Ombi la M-Pesa limetumwa kwenye simu yako. Malipo yamepokelewa kupitia Till 6608497.',
+      stkDispatched: 'Ombi la M-Pesa limetumwa kwenye simu yako. Paybill 714777 · Akaunti 0141784700.',
       alreadyPaid: 'Umelipa Tayari? Weka Nambari ya Muamala ya M-Pesa',
       verifyButton: 'Thibitisha & Risiti',
       verifyHelp:
@@ -748,7 +862,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       sendMessage: 'Tuma Ujumbe',
       share: 'Gawa',
       officialNotice: 'Ukurasa Rasmi wa Facebook:',
-      noticeDesc: 'Kila mara thibitisha malipo kupitia Till yetu iliyothibitishwa: 6608497 au piga simu 0752632206.',
+      noticeDesc: 'Kila mara thibitisha malipo kupitia Paybill 714777 (Akaunti 0141784700) au piga simu 0752632206.',
       latestPosts: 'Machapisho ya Hivi Karibuni na Hadithi za Wasafiri',
       viewAll: 'Tazama Yote Kwenye Facebook',
       likes: 'wamependa',
@@ -767,14 +881,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       katoTitle: 'Opereta Mwenye Leseni ya KATO',
       katoDesc:
         'Mwanachama aliyeidhinishwa na Shirikisho la Waendeshaji Ziara Kenya (KATO #482). Kila safari inazingatia usalama na maadili ya utalii.',
-      tillTitle: 'Usalama wa Papo Hapo wa Till 6608497',
+      tillTitle: 'Usalama wa Papo Hapo wa Paybill 714777',
       tillDesc:
-        'Bila madalali. Malipo ya moja kwa moja kwenye akaunti ya biashara ya Safaricom yenye risiti na uthibitisho wa SMS mara moja.',
+        'Bila madalali. Malipo ya moja kwa moja kupitia Paybill 714777 (Akaunti 0141784700) yenye risiti na uthibitisho wa SMS mara moja.',
       jeepTitle: 'Magari Maalum ya 4x4 Land Cruiser',
       jeepDesc:
         'Kila safari hufanywa kwa gari la 4WD lenye paa linalofunguka, darubini, chaji za simu, huduma ya kwanza, na jokofu la vinywaji.',
       lovedBy: 'Inapendwa na Wasafiri 1,840+ Duniani',
-      feedbackSubtitle: 'Maoni halisi kutoka kwa wageni waliolipa kupitia Till yetu.',
+      feedbackSubtitle: 'Maoni halisi kutoka kwa wageni waliolipa kupitia Paybill yetu.',
       faqKicker: 'Majibu ya Wazi',
       faqTitle: 'Maswali Yanayoulizwa Sana',
     },
@@ -818,6 +932,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       amountPaid: 'Kiasi Kilicholipwa / Kinacholipwa',
       remainingBalance: 'Salio Lililobaki Wakati wa Kuanza',
       printPdf: 'Chapa / Hifadhi PDF',
+      printVoucher: 'Chapa Vocha',
       whatsAppSupport: 'Msaada wa WhatsApp',
       chatWhatsapp: 'Ongea nasi WhatsApp · 0752632206',
       galleryTab: 'Picha za Safari',
@@ -832,17 +947,57 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       filterTravelers: 'Matukio ya Wageni',
       sharePhotosTitle: 'Umesafiri na SafariQuest? Shiriki Picha Zako!',
       sharePhotosDesc:
-        'Tuma picha zako nzuri pamoja na namba ya muamala wa Till 6608497 zionekane kwenye ukurasa wetu rasmi na Facebook.',
+        'Tuma picha zako nzuri pamoja na namba ya muamala wa Paybill 714777 zionekane kwenye ukurasa wetu rasmi na Facebook.',
       shareOnWhatsApp: 'Tuma Picha kwa WhatsApp',
       capturedBy: 'Picha na',
       photosCount: 'Picha',
+    },
+    wishlist: {
+      tabLabel: 'Orodha ya Matamanio',
+      navTitle: 'Vifurushi Ulivyohifadhi',
+      modalTitle: 'Vifurushi Vyangu Pendwa',
+      modalSubtitle: 'Vifurushi vyako vya ziara vilivyohifadhiwa kwenye kifaa hiki.',
+      savedCountSingular: 'kifurushi kilichohifadhiwa',
+      savedCountPlural: 'vifurushi vilivyohifadhiwa',
+      addToWishlist: 'Hifadhi kwenye orodha pendwa',
+      removeFromWishlist: 'Ondoa kwenye orodha pendwa',
+      savedFeedback: 'Imehifadhiwa kwenye orodha yako pendwa',
+      removedFeedback: 'Imeondolewa kwenye orodha yako pendwa',
+      viewWishlist: 'Fungua Orodha',
+      clearAll: 'Futa zote',
+      emptyTitle: 'Orodha yako pendwa ni tupu',
+      emptyDesc:
+        'Gusa alama ya moyo kwenye kadi ya kifurushi chochote ili kuhifadhi safari na mapumziko unayopenda kwa baadaye.',
+      browsePackages: 'Tazama Vifurushi vya Ziara',
+      showAllPackages: 'Onyesha Vifurushi Vyote',
+      viewItinerary: 'Tazama Ratiba',
+      reserveNow: 'Weka Nafasi kwa M-Pesa',
+      offlineReadyNote: 'Imehifadhiwa kwenye kivinjari chako ili uweze kuiona wakati wowote.',
+    },
+    journals: {
+      kicker: 'Simulizi za Wasafiri',
+      curatedDispatches: 'Kumbukumbu Halisi',
+      title: 'Shajara za Safari na Hadithi za Wasafiri',
+      subtitle:
+        'Makala halisi, kumbukumbu za mbugani, na tafakari za pwani kutoka kwa wageni waliosafiri nasi kupitia SafariQuest.',
+      allStories: 'Hadithi Zote',
+      savedStories: 'Zilizohifadhiwa',
+      featuredLabel: 'Makala Kuu',
+      minRead: 'dakika za kusoma',
+      readStory: 'Soma Hadithi Kamili',
+      bookmark: 'Hifadhi Hadithi',
+      bookmarked: 'Imehifadhiwa',
+      tripHighlights: 'Vivutio Vikuu vya Safari Hii',
+      inspiredNote: 'Umevutiwa na simulizi hii? Weka nafasi ya ratiba hii moja kwa moja kwa Paybill 714777.',
+      bookThisTrip: 'Weka Nafasi ya Safari Hii',
     },
   },
   fr: {
     nav: {
       destinations: 'Destinations',
       packages: 'Circuits & Forfaits',
-      tillPayment: 'Paiement Till 6608497',
+      journals: 'Carnets de Voyage',
+      tillPayment: 'Paybill 714777',
       facebook: 'Facebook',
       faqs: 'FAQ',
       bookTour: 'Réserver',
@@ -856,16 +1011,16 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     hero: {
       kicker: 'Évasions en Afrique de l’Est et dans le Monde',
-      officialTill: 'Numéro Till Officiel',
+      officialTill: 'Paybill Officiel',
       title: 'Circuits Urbains Sur-Mesure, Safaris Sauvages et Escapades Côtières',
       subtitle:
-        'Découvrez la faune sauvage de Nairobi, les plages turquoise de Diani et Malindi, la montagne de la Table et l’île aux épices de Zanzibar. Réservation sécurisée et instantanée via Safaricom M-Pesa Till 6608497.',
+        'Découvrez la faune sauvage de Nairobi, les plages turquoise de Diani et Malindi, la montagne de la Table et l’île aux épices de Zanzibar. Réservation sécurisée et instantanée via Safaricom M-Pesa Paybill 714777 (Compte 0141784700).',
       exploreBtn: 'Explorer les Villes',
-      tillLabel: 'Till M-Pesa',
+      tillLabel: 'Paybill',
       copied: 'Copié !',
-      copyTill: 'Copier Till',
+      copyTill: 'Copier Paybill',
       selectCity: 'Sélectionner une Ville',
-      allDestinations: 'Toutes les Destinations (7 Villes)',
+      allDestinations: 'Toutes les Destinations (9 Villes)',
       travelSeason: 'Saison de Voyage',
       upcomingSeason: 'Prochain Week-end / Flexible',
       currentSeason: 'Ce Mois-ci (Saison Actuelle)',
@@ -878,8 +1033,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       largeGroup: '6+ Voyageurs (Van Safari Privatisé)',
       findAdventures: 'Trouver une Aventure',
       katoBadge: 'Membre Certifié KATO #482',
-      mpesaBadge: 'Commerçant Agréé Lipa Na M-Pesa',
+      mpesaBadge: 'Lipa Na M-Pesa Paybill 714777',
       guaranteedBadge: 'Départs Garantis à 100%',
+      recentSearches: 'Recherches Récentes',
+      clearRecent: 'Effacer',
+      removeSearch: 'Supprimer la recherche récente',
     },
     destinations: {
       kicker: 'Destinations Urbaines Emblématiques',
@@ -898,7 +1056,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       inclusive: 'Accompagnement Tout-Inclus',
       title: 'Forfaits Touristiques Populaires et Circuits Guidés',
       subtitle:
-        'Tarification transparente incluant entrées aux parcs, guides certifiés et 4x4 tout-confort. Versez un acompte de 30% via le Till 6608497 pour verrouiller vos dates.',
+        'Tarification transparente incluant entrées aux parcs, guides certifiés et 4x4 tout-confort. Versez un acompte de 30% via le Paybill 714777 (Compte 0141784700) pour verrouiller vos dates.',
       all: 'Tous',
       cityHighlights: 'Découvertes Urbaines',
       beachIsland: 'Plages & Îles',
@@ -910,6 +1068,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       inclusionsTitle: 'Inclusions du Forfait :',
       daysTour: 'Jours de Circuit',
       reviews: 'avis',
+      share: 'Partager',
+      linkCopied: 'Lien copié !',
+      rateTour: 'Notez ce circuit',
+      youRated: 'Votre note',
+      ratingSaved: 'Merci pour votre vote !',
+      maleRate: 'Homme',
+      femaleRate: 'Femme',
+      nightsLabel: 'Nuits',
     },
     videos: {
       kicker: 'Voyages Visuels & Courts Extraits',
@@ -956,14 +1122,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'Accès Mobile Rapide',
       title: 'Scannez le Code QR pour Paiement & Assistance',
       subtitle:
-        'Pointez votre smartphone pour payer via le Till M-Pesa 6608497, échanger sur WhatsApp ou rejoindre notre communauté Facebook.',
+        'Pointez votre smartphone pour payer via le Paybill M-Pesa 714777 (Compte 0141784700), échanger sur WhatsApp ou rejoindre notre communauté Facebook.',
       scanPrompt: 'Pointez votre appareil photo ou l’application M-Pesa pour scanner',
-      tabMpesa: 'Till M-Pesa 6608497',
+      tabMpesa: 'Paybill 714777',
       tabWhatsapp: 'Conciergerie WhatsApp',
       tabFacebook: 'Page Facebook',
       tabWebsite: 'Application Mobile',
       mpesaTitle: 'Scannez pour Régler via M-Pesa',
-      mpesaDesc: 'Commerçant Agréé Safaricom Buy Goods : SafariQuest Tours & Travel Ltd · Till : 6608497',
+      mpesaDesc: 'Safaricom Paybill : 714777 · N° de Compte : 0141784700 · SafariQuest Tours & Travel Ltd',
       whatsappTitle: 'Scannez pour Discuter sur WhatsApp',
       whatsappDesc: 'Assistance safari directe 24h/24 et 7j/7 au 0752632206',
       facebookTitle: 'Scannez pour la Page Facebook',
@@ -978,22 +1144,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     tillSection: {
       kicker: 'Réservation Instantanée et Automatisée',
-      verifiedBadge: 'Vérifié Safaricom Buy Goods',
-      title: 'Numéro Till Officiel : 6608497',
+      verifiedBadge: 'Vérifié Safaricom Paybill',
+      title: 'Paybill Officiel : 714777',
       subtitle:
-        'Réglez en toute sécurité et réservez votre voyage directement sur notre compte Safaricom Buy Goods : SafariQuest Tours & Travel Ltd.',
-      buyGoodsLabel: 'Lipa Na M-Pesa · Buy Goods',
-      merchantTill: 'Numéro Till Marchand',
+        'Réglez en toute sécurité et réservez votre voyage via Lipa Na M-Pesa Paybill 714777 et N° de Compte 0141784700 (SafariQuest Tours & Travel Ltd).',
+      buyGoodsLabel: 'Lipa Na M-Pesa · Paybill',
+      merchantTill: 'Numéro Paybill Marchand',
       zeroFees: 'Zéro Frais de Transaction',
-      copyTill: 'Copier le Till',
+      copyTill: 'Copier le Paybill',
       copied: 'Copié !',
-      merchantNameTitle: 'Nom Officiel du Marchand',
+      merchantNameTitle: 'Numéro de Compte & Bénéficiaire',
       merchantNameDesc:
-        'Vérifiez toujours que le destinataire indique SafariQuest Tours & Travel Ltd avant de taper votre code PIN.',
-      howToPayTitle: 'Comment Payer via le Till :',
+        'Entrez le compte 0141784700 et vérifiez que le destinataire indique SafariQuest Tours & Travel Ltd.',
+      howToPayTitle: 'Comment Payer via Paybill :',
       step1: 'Ouvrez M-Pesa sur votre boîte à outils SIM ou votre application M-Pesa',
-      step2: 'Sélectionnez Lipa Na M-Pesa → Buy Goods and Services',
-      step3: 'Entrez le Numéro Till : 6608497',
+      step2: 'Sélectionnez Lipa Na M-Pesa → Paybill',
+      step3: 'Entrez le N° Entreprise : 714777 et N° Compte : 0141784700',
       step4: 'Entrez le Montant (Acompte de 30% ou paiement intégral) et votre code PIN secret',
       inquiries: 'Assistance directe :',
       calculatorTitle: 'Calculateur de Paiement et Vérification Instantanée',
@@ -1008,11 +1174,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       fullOptionTitle: 'Paiement Intégral 100%',
       fullOptionDesc: 'Séjour complet réglé en totalité',
       travelerName: 'Nom du Voyageur Principal',
-      amountToSend: 'Montant à Envoyer au Till 6608497',
+      amountToSend: 'Montant à Envoyer au Paybill 714777',
       equivalent: 'Équivalent à',
       requestStk: 'Demander le Push STK M-Pesa',
       sendingStk: 'Envoi du prompt sur votre téléphone...',
-      stkDispatched: 'Invite M-Pesa envoyée sur votre téléphone. Paiement reçu via Till 6608497.',
+      stkDispatched: 'Invite M-Pesa envoyée sur votre téléphone. Paybill 714777 · Compte 0141784700.',
       alreadyPaid: 'Déjà Payé ? Entrez le Code de Transaction M-Pesa',
       verifyButton: 'Vérifier & Bon de Voyage',
       verifyHelp:
@@ -1033,7 +1199,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       share: 'Partager',
       officialNotice: 'Page Facebook Officielle :',
       noticeDesc:
-        'Confirmez toujours vos réservations avec notre Till vérifié : 6608497 ou notre ligne directe 0752632206.',
+        'Confirmez toujours vos réservations avec notre Paybill vérifié 714777 (Compte 0141784700) ou notre ligne directe 0752632206.',
       latestPosts: 'Dernières Publications et Récits de Voyageurs',
       viewAll: 'Voir Tout sur Facebook',
       likes: 'mentions J’aime',
@@ -1052,14 +1218,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       katoTitle: 'Opérateur Agréé KATO',
       katoDesc:
         'Membre dûment agréé de l’Association des Opérateurs Touristiques du Kenya (KATO #482). Chaque voyage respecte scrupuleusement les normes de sécurité et d’éthique.',
-      tillTitle: 'Sécurité Immédiate Till 6608497',
+      tillTitle: 'Sécurité Immédiate Paybill 714777',
       tillDesc:
-        'Aucun intermédiaire. Facturation directe sur notre compte marchand Safaricom avec vérification instantanée par SMS et bons numériques.',
+        'Aucun intermédiaire. Facturation directe sur Paybill 714777 (Compte 0141784700) avec vérification instantanée par SMS et bons numériques.',
       jeepTitle: '4x4 Land Cruiser Tout-Confort',
       jeepDesc:
         'Chaque safari est réalisé à bord de 4x4 personnalisés avec toit ouvrant panoramique, jumelles, ports de recharge, trousse de secours et glacière.',
       lovedBy: 'Approuvé par Plus de 1 840 Voyageurs',
-      feedbackSubtitle: 'Avis vérifiés de clients ayant réservé via notre Till.',
+      feedbackSubtitle: 'Avis vérifiés de clients ayant réservé via notre Paybill.',
       faqKicker: 'Réponses Claires',
       faqTitle: 'Foire Aux Questions',
     },
@@ -1103,6 +1269,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       amountPaid: 'Montant Réglé / Dû',
       remainingBalance: 'Solde Restant au Départ',
       printPdf: 'Imprimer / Enregistrer PDF',
+      printVoucher: 'Imprimer le Bon',
       whatsAppSupport: 'Support WhatsApp',
       chatWhatsapp: 'Discuter sur WhatsApp · 0752632206',
       galleryTab: 'Galerie Photos',
@@ -1117,10 +1284,49 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       filterTravelers: 'Instants Partagés',
       sharePhotosTitle: 'Vous avez voyagé avec SafariQuest ? Partagez vos Clichés !',
       sharePhotosDesc:
-        'Taguez @SafariQuestToursKe sur Facebook ou envoyez vos photos avec votre reçu Till 6608497 pour figurer dans notre galerie.',
+        'Taguez @SafariQuestToursKe sur Facebook ou envoyez vos photos avec votre reçu Paybill 714777 pour figurer dans notre galerie.',
       shareOnWhatsApp: 'Envoyer une Photo via WhatsApp',
       capturedBy: 'Pris par',
       photosCount: 'Photos',
+    },
+    wishlist: {
+      tabLabel: 'Favoris',
+      navTitle: 'Mes Circuits Favoris',
+      modalTitle: 'Ma Liste d’Envies Safari',
+      modalSubtitle: 'Vos forfaits favoris sauvegardés localement sur cet appareil.',
+      savedCountSingular: 'circuit sauvegardé',
+      savedCountPlural: 'circuits sauvegardés',
+      addToWishlist: 'Ajouter aux favoris',
+      removeFromWishlist: 'Retirer des favoris',
+      savedFeedback: 'Ajouté à vos favoris',
+      removedFeedback: 'Retiré de vos favoris',
+      viewWishlist: 'Ouvrir les Favoris',
+      clearAll: 'Tout effacer',
+      emptyTitle: 'Votre liste d’envies est vide',
+      emptyDesc:
+        'Cliquez sur l’icône cœur sur n’importe quel forfait pour enregistrer vos safaris, séjours balnéaires et circuits urbains préférés.',
+      browsePackages: 'Parcourir les Forfaits',
+      showAllPackages: 'Voir Tous les Forfaits',
+      viewItinerary: 'Voir l’Itinéraire',
+      reserveNow: 'Réserver avec M-Pesa',
+      offlineReadyNote: 'Stocké dans votre navigateur pour rester accessible à tout moment.',
+    },
+    journals: {
+      kicker: 'Récits de Voyageurs',
+      curatedDispatches: 'Carnets de Terrain',
+      title: 'Carnets de Voyage et Récits d’Explorateurs',
+      subtitle:
+        'Essais authentiques, journaux de safari et chroniques côtières partagés par les voyageurs qui ont parcouru l’Afrique et le monde avec SafariQuest.',
+      allStories: 'Tous les Récits',
+      savedStories: 'Favoris',
+      featuredLabel: 'Récit à la Une',
+      minRead: 'min de lecture',
+      readStory: 'Lire le Récit Complet',
+      bookmark: 'Enregistrer',
+      bookmarked: 'Enregistré',
+      tripHighlights: 'Temps Forts de ce Voyage',
+      inspiredNote: 'Inspiré par ce carnet ? Réservez cet itinéraire avec le Paybill 714777.',
+      bookThisTrip: 'Réserver cet Itinéraire',
     },
   },
 };

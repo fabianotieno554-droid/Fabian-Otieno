@@ -28,7 +28,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { OFFICIAL_SUPPORT_PHONE, OFFICIAL_TILL_NUMBER, OFFICIAL_BUSINESS_NAME } from '../data/toursData';
+import { OFFICIAL_SUPPORT_PHONE, OFFICIAL_PAYBILL_NUMBER, OFFICIAL_ACCOUNT_NUMBER, OFFICIAL_BUSINESS_NAME } from '../data/toursData';
 
 interface TravelerProfileModalProps {
   isOpen: boolean;
@@ -287,7 +287,7 @@ export const TravelerProfileModal: React.FC<TravelerProfileModalProps> = ({
                     {language === 'sw' ? 'Malipo M-Pesa' : language === 'fr' ? 'Paiement Sécurisé' : 'M-Pesa Verified'}
                   </span>
                   <span className="text-xs font-mono font-bold text-emerald-800 dark:text-emerald-400 mt-1 block">
-                    Till {OFFICIAL_TILL_NUMBER}
+                    Paybill {OFFICIAL_PAYBILL_NUMBER} · Acc {OFFICIAL_ACCOUNT_NUMBER}
                   </span>
                 </div>
               </div>

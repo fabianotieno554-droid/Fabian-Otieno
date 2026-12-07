@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { TourPackage, CityDestination, Currency, DayItinerary } from '../types/tour';
-import { formatCurrency } from '../utils/formatters';
 import {
   Calendar,
   Clock,
@@ -18,8 +17,9 @@ import {
   ArrowRight,
   MessageSquare
 } from 'lucide-react';
-import { OFFICIAL_TILL_NUMBER } from '../data/toursData';
+import { OFFICIAL_PAYBILL_NUMBER, OFFICIAL_ACCOUNT_NUMBER } from '../data/toursData';
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 
 interface ItineraryViewerProps {
   currentPackage?: TourPackage | null;
@@ -41,6 +41,7 @@ export const ItineraryViewer: React.FC<ItineraryViewerProps> = ({
   onAskAiAboutPackage,
 }) => {
   const { t } = useLanguage();
+  const { formatPrice, formatUsdPrice, formatEurPrice } = useCurrency();
   
   // Active package state: prioritize currentPackage, or first available package for city, or city-derived
   const [selectedPkgId, setSelectedPkgId] = useState<string>(
@@ -104,7 +105,7 @@ export const ItineraryViewer: React.FC<ItineraryViewerProps> = ({
                   <span className={`text-[11px] px-1.5 py-0.5 rounded-md font-semibold ${
                     isSelected ? 'bg-emerald-800/80 text-emerald-100' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                   }`}>
-                    {pkg.durationDays}D
+                    {pkg.durationDays}D/{pkg.nightsCount ?? Math.max(1, pkg.durationDays - 1)}N
                   </span>
                 </button>
               );
@@ -120,15 +121,21 @@ export const ItineraryViewer: React.FC<ItineraryViewerProps> = ({
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1">
                 <span>{activePackage.category}</span>
                 <span aria-hidden="true">·</span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  {activePackage.durationDays} Days / {Math.max(1, activePackage.durationDays - 1)} Nights
+                  {activePackage.durationDays} Days / {activePackage.nightsCount ?? Math.max(1, activePackage.durationDays - 1)} Nights
                 </span>
+                {activePackage.mealPlan && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300">{activePackage.mealPlan}</span>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
-                <span className="text-amber-300 font-semibold">★ {activePackage.rating} ({activePackage.reviewCount} reviews)</span>
+                <span className="text-amber-300 font-semibold tabular-nums">★ {activePackage.rating.toFixed(2)} ({activePackage.reviewCount} reviews)</span>
               </div>
               <h4 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
                 {activePackage.title}
@@ -140,14 +147,46 @@ export const ItineraryViewer: React.FC<ItineraryViewerProps> = ({
 
             <div className="sm:text-right shrink-0 bg-slate-800/80 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-slate-700/60 sm:border-0">
               <span className="text-xs text-slate-400 block">Package Price</span>
-              <div className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                {formatCurrency(activePackage.pricePerPersonKES, currentCurrency)}
-                {activePackage.cityId === 'dubai' && currentCurrency !== 'USD' && (
-                  <span className="text-xs text-emerald-400 font-semibold block">1,250 USD</span>
-                )}
-              </div>
-              <span className="text-[11px] text-emerald-300 font-medium block">
-                Till {OFFICIAL_TILL_NUMBER} (30% deposit)
+              {activePackage.genderPricing ? (
+                <div className="text-sm sm:text-base font-black text-white tabular-nums space-y-0.5">
+                  <div>
+                    Male: {formatUsdPrice(activePackage.genderPricing.maleUSD, currentCurrency)}
+                    {currentCurrency !== 'USD' && (
+                      <span className="text-xs text-emerald-400 font-semibold ml-1">
+                        (${activePackage.genderPricing.maleUSD.toLocaleString()} USD)
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    Female: {formatUsdPrice(activePackage.genderPricing.femaleUSD, currentCurrency)}
+                    {currentCurrency !== 'USD' && (
+                      <span className="text-xs text-emerald-400 font-semibold ml-1">
+                        (${activePackage.genderPricing.femaleUSD.toLocaleString()} USD)
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                  {activePackage.fixedUsdPrice
+                    ? formatUsdPrice(activePackage.fixedUsdPrice, currentCurrency)
+                    : activePackage.fixedEurPrice
+                    ? formatEurPrice(activePackage.fixedEurPrice, currentCurrency)
+                    : formatPrice(activePackage.pricePerPersonKES, currentCurrency)}
+                  {activePackage.fixedUsdPrice && currentCurrency !== 'USD' && (
+                    <span className="text-xs text-emerald-400 font-semibold block">
+                      (${activePackage.fixedUsdPrice.toLocaleString()} USD)
+                    </span>
+                  )}
+                  {activePackage.fixedEurPrice && currentCurrency !== 'EUR' && (
+                    <span className="text-xs text-emerald-400 font-semibold block">
+                      (€{activePackage.fixedEurPrice.toLocaleString()} EUR)
+                    </span>
+                  )}
+                </div>
+              )}
+              <span className="text-[11px] text-emerald-300 font-medium block mt-0.5">
+                Paybill {OFFICIAL_PAYBILL_NUMBER} · Acc {OFFICIAL_ACCOUNT_NUMBER} (30% deposit)
               </span>
             </div>
           </div>
@@ -325,7 +364,7 @@ export const ItineraryViewer: React.FC<ItineraryViewerProps> = ({
             <div>
               <h6 className="text-sm font-bold text-white">Ready for this itinerary?</h6>
               <p className="text-xs text-slate-300">
-                Reserve your spot now with a 30% deposit via M-Pesa Till {OFFICIAL_TILL_NUMBER}.
+                Reserve your spot now with a 30% deposit via M-Pesa Paybill {OFFICIAL_PAYBILL_NUMBER} (Account {OFFICIAL_ACCOUNT_NUMBER}).
               </p>
             </div>
           </div>
